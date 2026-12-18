@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0f24">
+<title>Unique Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@200;300;600&family=Righteous&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0f24;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.12);--tx:#eef0ff;--mut:#9aa3c7;--teal:#2de2c4;--amber:#ffb84d;--pink:#ff6b9d;--vio:#8b7bff}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',system-ui,sans-serif;overflow:hidden}
+body{height:100vh;height:100dvh;background:radial-gradient(120% 80% at 8% -10%,#2b2072 0%,transparent 55%),radial-gradient(100% 70% at 110% 12%,#0d4d5f 0%,transparent 50%),radial-gradient(90% 60% at 50% 120%,#3a1245 0%,transparent 60%),var(--bg)}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+#app{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+#main{flex:1;position:relative;overflow:hidden;min-height:0}
+#home{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden}
+#home>*{flex-shrink:0}
+#page{position:absolute;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 12px) 14px 24px;background:linear-gradient(180deg,rgba(10,15,36,.97),rgba(10,15,36,.995))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* brand */
+.brand{text-align:center;line-height:1}
+.brand h1{font-family:Righteous,'Hind Siliguri',sans-serif;font-weight:400;font-size:38px;letter-spacing:.03em;background:linear-gradient(90deg,#2de2c4,#8b7bff 55%,#ff6b9d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(139,123,255,.35))}
+.brand p{font-family:Poppins,sans-serif;font-weight:200;font-size:9.5px;letter-spacing:.55em;text-transform:uppercase;color:var(--mut);margin-top:6px;padding-left:.55em}
+/* exams */
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex{padding:10px 12px;cursor:pointer;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--ac) 35%,transparent);min-width:0}
+.ex::before{content:'';position:absolute;right:-26px;top:-26px;width:80px;height:80px;border-radius:50%;background:var(--ac);opacity:.16;filter:blur(2px)}
+.ex b{font-size:13px;font-weight:600;color:var(--ac)}
+.ex .lab{font-size:10.5px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .big{font-size:23px;font-weight:700;line-height:1.15;margin-top:1px}
+.ex .sm{font-size:14px;font-weight:600;color:var(--ac);letter-spacing:.04em;min-height:20px}
+/* middle */
+.mid{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;min-height:0}
+.ringcard{padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;cursor:pointer}
+.ringcard svg{width:min(100%,176px);height:auto;aspect-ratio:1;flex-shrink:1;min-height:0}
+.rp{font-size:27px;font-weight:700;fill:#fff}
+.rl{font-size:9.5px;fill:var(--mut)}
+.leg{display:flex;gap:10px;font-size:11.5px;color:var(--mut);margin-top:4px;flex-wrap:wrap;justify-content:center}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.bubbles{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:0}
+.bub{width:clamp(74px,24vw,102px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--ac);background:rgba(255,255,255,.04);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 30%,transparent),inset 0 0 18px color-mix(in srgb,var(--ac) 14%,transparent)}
+.bub b{font-size:26px;line-height:1;font-weight:700}
+.bub small{font-size:10.5px;color:var(--mut);margin-top:3px}
+.b-done{--ac:#2de2c4}.b-left{--ac:#ff6b9d}
+/* class card */
+.cls{padding:10px 12px;cursor:pointer;overflow:visible;display:flex;flex-direction:column}
+.cls .hd{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:6px}
+.cls .hd b{font-weight:600}.cls .hd span{color:var(--mut);font-size:11.5px}
+.cr{display:flex;gap:8px;font-size:12.5px;padding:3px 0;align-items:center;border-radius:10px}
+.cr.cur{background:rgba(45,226,196,.14);border:1px solid rgba(45,226,196,.55);padding:6px 9px;margin:4px 0;box-shadow:0 0 14px rgba(45,226,196,.18)}
+.cr .tm{color:var(--mut);min-width:84px;font-variant-numeric:tabular-nums;font-size:11.5px}
+.cr .sj{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr.cur .sj{color:var(--teal)}.cr.cur .tm{color:var(--teal)}.cr.cur::before{content:'●';color:var(--teal);font-size:8px;margin-right:-2px}
+.cr.past{opacity:.45}
+.none{text-align:center;padding:6px 0;line-height:1.35}.none small{color:var(--mut)}
+/* nav */
+#nav{display:flex;justify-content:space-around;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:rgba(10,15,36,.82);border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut);background:none;border:0}
+.nb i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--card);transition:.2s}
+.nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nb.on{color:var(--tx)}
+.nb.on i{background:linear-gradient(135deg,#2de2c4,#8b7bff);border-color:transparent;box-shadow:0 0 18px rgba(45,226,196,.45);color:#0a0f24}
+/* page bits */
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ph h2{font-size:20px;font-weight:700;flex:1}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
+.btn{border:0;border-radius:14px;padding:11px 16px;font-weight:600;font-size:14px;background:linear-gradient(135deg,#2de2c4,#8b7bff);color:#0a0f24}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:12px}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx)}
+.btn.red{background:rgba(255,107,157,.16);border:1px solid rgba(255,107,157,.5);color:#ff9bbb}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chip{flex:0 0 auto;min-width:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;position:relative}
+.chip.on{background:linear-gradient(135deg,#2de2c4,#8b7bff);color:#0a0f24;border-color:transparent}
+.chip u{position:absolute;top:3px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--amber);text-decoration:none}
+.book{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;cursor:pointer}
+.bk-ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,rgba(45,226,196,.25),rgba(139,123,255,.3));display:grid;place-items:center;font-size:11.5px;font-weight:600;text-align:center;line-height:1.1;flex-shrink:0;border:1px solid var(--line)}
+.bk-m{flex:1;min-width:0}.bk-m b{display:block;font-size:15px;font-weight:600}.bk-m small{color:var(--mut);font-size:11.5px}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2de2c4,#8b7bff);border-radius:99px}
+.cnt{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;color:var(--mut);padding:28px 10px;line-height:1.6}
+.crow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.crow label{flex:1;display:flex;align-items:center;gap:12px;padding:11px 2px;min-width:0}
+.crow .cn{flex:1;font-size:14.5px;line-height:1.3}
+.crow .ix{color:var(--mut);font-size:12px;min-width:20px}
+.crow.strike .cn{text-decoration:line-through;color:var(--mut)}
+.crow.dim{opacity:.4}
+.crow .ac{display:none;gap:4px}.edit .crow .ac{display:flex}
+.crow .ac button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:23px;height:23px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center;flex-shrink:0;transition:.15s}
+input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+input[type=checkbox]:checked::after{content:'';width:6px;height:11px;border:solid #0a0f24;border-width:0 2.6px 2.6px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fl{display:block;font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.fl input,.fl select,.fl textarea,.inp{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--tx);font-family:inherit;font-size:15px;outline:none}
+.fl select option{background:#12183a}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--teal)}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.sec{font-size:13px;color:var(--mut);margin:16px 2px 8px;font-weight:600}
+.addbox{margin-top:14px;padding:12px}
+.addbox textarea{display:block;width:100%;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--tx);font-family:inherit;font-size:14.5px;margin:8px 0;resize:none;outline:none}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(3,6,20,.66);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{width:100%;max-width:560px;max-height:84vh;max-height:84dvh;overflow:auto;background:#121839;border-radius:26px 26px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line);animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:17px;margin-bottom:12px}
+.sheet .sub{font-size:12.5px;color:var(--mut);margin:-6px 0 8px}
+.grp{font-size:12.5px;color:var(--teal);font-weight:600;margin:12px 0 2px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c2350;border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-size:13.5px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
+#toast.on{opacity:1}
+/* setup */
+#setup{position:absolute;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 24px) 18px 28px;max-width:560px;margin:0 auto}
+#setup .brand{margin:6px 0 20px}
+/* study row, pill, suggest, auth */
+.study{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;cursor:pointer}
+.study .sl{font-size:12.5px;color:var(--mut)}.study .sl b{display:block;font-size:17px;color:var(--tx);font-weight:700}
+.study small{display:block;font-size:10.5px;color:var(--mut);margin-top:1px}
+.pill{font-style:normal;font-size:10px;font-weight:600;background:var(--teal);color:#0a0f24;padding:1px 8px;border-radius:99px;margin-left:8px;white-space:nowrap;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.55}}
+.rr.curr{background:rgba(45,226,196,.12);border-radius:12px;padding-left:8px;padding-right:8px}
+.sug{margin:-6px 0 10px;display:flex;flex-direction:column;gap:4px}
+.sg{text-align:left;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(45,226,196,.08);font-size:13.5px}
+.tabs2{display:flex;gap:8px;margin-bottom:14px}.tabs2 button{flex:1;padding:10px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}.tabs2 button.on{background:linear-gradient(135deg,#2de2c4,#8b7bff);color:#0a0f24;border-color:transparent}
+@media (max-height:700px){.ringcard svg{width:min(100%,124px)}.brand h1{font-size:31px}.ex .big{font-size:20px}}
+/* routine */
+.day{padding:11px 13px;margin-bottom:10px}
+.day.today{border-color:var(--teal);box-shadow:0 0 18px rgba(45,226,196,.18)}
+.day h4{font-size:14.5px;display:flex;justify-content:space-between;margin-bottom:4px}
+.day h4 small{color:var(--teal);font-weight:500}
+.rr{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line);align-items:center}
+.rr:first-of-type{border-top:0}
+.rr .tm{font-size:12px;color:var(--mut);min-width:84px;font-variant-numeric:tabular-nums}
+.rr .nm{flex:1;min-width:0}.rr .nm b{display:block;font-size:14px;font-weight:500}.rr .nm small{color:var(--mut);font-size:11.5px}
+.rr button{display:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.edit .rr button{display:block}
+.off{color:var(--mut);font-size:13px;padding:4px 0}
+/* timer */
+.tring{position:relative;width:min(72vw,270px);margin:6px auto 14px}
+.tring svg{width:100%;display:block}
+.tring .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tring .tt b{font-size:46px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tring .tt small{color:var(--mut);font-size:12.5px}
+.tctl{display:flex;gap:10px;justify-content:center;margin-bottom:6px}
+.tctl .btn{min-width:110px}
+.apps{display:flex;flex-wrap:wrap;gap:8px}
+.app{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.app.on{background:rgba(45,226,196,.18);border-color:var(--teal);color:var(--teal)}
+.note{font-size:12px;color:var(--mut);line-height:1.5;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,184,77,.08);border:1px solid rgba(255,184,77,.25)}
+/* profile */
+.phedit{display:flex;align-items:center;gap:14px;margin-bottom:12px}.phedit .avatar{margin:0;width:72px;height:72px;font-size:30px}.phbtns{display:flex;flex-direction:column;gap:8px}
+.avatar{width:84px;height:84px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center;font-size:36px;font-weight:700;background:linear-gradient(135deg,#2de2c4,#8b7bff 60%,#ff6b9d);color:#0a0f24;box-shadow:0 0 28px rgba(139,123,255,.45)}
+.pinfo{padding:6px 14px;margin-bottom:6px}
+.pi{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pi:last-child{border:0}.pi span{color:var(--mut)}.pi b{font-weight:500;text-align:right}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="setup" class="hidden"></div>
+  <div id="main">
+    <section id="home"></section>
+    <section id="page" class="hidden"></section>
+  </div>
+  <nav id="nav"></nav>
+</div>
+<div id="modal" class="hidden"></div>
+<div id="toast"></div>
+
+<script>
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const DAYS=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const ORD=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম'];
+const LEG='uniqueStudy.v1';
+let KEY=LEG,USER=null;
+const ukey=id=>'uniqueStudy.u.'+id;
+function accounts(){try{return JSON.parse(localStorage.getItem('uniqueStudy.accounts'))||{}}catch(e){return {}}}
+function saveAccounts(a){try{localStorage.setItem('uniqueStudy.accounts',JSON.stringify(a))}catch(e){}}
+async function hashPw(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('us:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'us:'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return 'f'+h}}
+const pad2=n=>String(n).padStart(2,'0');
+const lk=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+const unit=()=>S&&S.profile.line==='COL'?'বর্ষ':'সেমিস্টার';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const t12=t=>{const [h,m]=t.split(':').map(Number);return bn((h%12||12)+':'+String(m).padStart(2,'0'))};
+function fmtDT(s){if(!s)return '—';const d=new Date(s);if(isNaN(d))return '—';const h=d.getHours();return bn(d.getDate())+' '+MONTHS[d.getMonth()]+' '+bn(d.getFullYear())+', '+bn((h%12||12)+':'+String(d.getMinutes()).padStart(2,'0'))+(h<12?' AM':' PM')}
+
+/* ============ data ============ */
+const CST_BOOKS={
+1:[['21011','Engineering Drawing'],['25711','Bangla-I'],['25712','English-I'],['25911','Mathematics-I'],['25912','Physics-I'],['28511','Computer Office Application'],['26711','Basic Electricity']],
+2:[['25721','Bangla-II'],['25722','English-II'],['25812','Physical Education & Life Skills Development'],['25913','Chemistry'],['25921','Mathematics-II'],['28521','Python Programming'],['28522','Computer Graphics Design-I'],['26811','Basic Electronics']],
+3:[['25811','Social Science'],['25922','Physics-II'],['25931','Mathematics-III'],['28531','Application Development Using Python'],['28532','Computer Graphics Design-II'],['28533','IT Support Services'],['26831','Digital Electronics-I']],
+4:[['25831','Business Communication'],['28541','Java Programming'],['28542','Data Structure & Algorithm'],['28543','Computer Peripherals & Interfacing'],['28544','Web Design & Development-I'],['26841','Digital Electronics-II'],['29041','Environmental Studies']],
+5:[['25841','Accounting'],['28551','Application Development Using Java'],['28552','Web Design & Development-II'],['28553','Computer Architecture & Microprocessor'],['28554','Data Communication'],['28555','Operating System'],['28556','Project Work-I']],
+6:[['25851','Principles of Marketing'],['25852','Industrial Management'],['28561','Database Management System'],['28562','Computer Networking'],['28563','Sensor & IoT System'],['28564','Microcontroller Based System Design & Development'],['28565','Surveillance Security System'],['28566','Web Development Project']],
+7:[['25853','Innovation & Entrepreneurship'],['28571','Digital Marketing Technique'],['28572','Network Administration & Services'],['28573','Cyber Security & Ethics'],['28574','Apps Development Project'],['28575','Multimedia & Animation'],['28576','Project Work-II']],
+8:[['28581','Industrial Attachment'],['','Project Presentation']]
+};
+const CH={
+'25912':['ভৌত জগৎ ও পরিমাপ','ভেক্টর','গতি ও গতির সমীকরণ','বৃত্তাকার গতি','বল ও ঘর্ষণ','অভিকর্ষ ও মহাকর্ষ','সরল দোলন গতি','কাজ, ক্ষমতা ও শক্তি','স্থিতিস্থাপকতা','চাপ, পৃষ্ঠটান ও সান্দ্রতা','তরঙ্গ','শব্দ ও শব্দের বেগ','আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব','আর্দ্রতা'],
+'25911':['নির্ণায়ক','ম্যাট্রিক্স','বহুপদী ও বহুপদী সমীকরণ','জটিল সংখ্যা','বিন্যাস','সমাবেশ','সংযুক্ত কোণ','ত্রিকোণমিতিক অনুপাত','রূপান্তর সূত্র','গুণিতক কোণ','বিপরীত বৃত্তীয় ফাংশন','দৈর্ঘ্য ও ক্ষেত্রফলের স্থানাঙ্ক','বিন্দুর সঞ্চারপথ ও সঞ্চারপথের সমীকরণ','সরলরেখা ও উহার সমীকরণ'],
+'26711':['ইলেকট্রিসিটি এবং এর প্রকৃতি','পরিবাহী, অর্ধপরিবাহী ও অপরিবাহী','ক্যাপাসিটর ও ইন্ডাক্টর','ওহমের সূত্র ও জুলের সূত্র','বৈদ্যুতিক বর্তনী','বৈদ্যুতিক ক্ষমতা এবং শক্তি','বৈদ্যুতিক তার, ক্যাবল, জয়েন্ট ও স্প্লাইস','হাউস ওয়ারিং পদ্ধতি','বৈদ্যুতিক নিয়ন্ত্রক যন্ত্র','বৈদ্যুতিক রক্ষণ যন্ত্র','বৈদ্যুতিক আর্থিং','আধুনিক বৈদ্যুতিক বাতি','ইলেকট্রোম্যাগনেটিজম','ইলেকট্রোম্যাগনেটিক ইনডাকশন'],
+'25711':['কবিতা: বঙ্গভাষা','কবিতা: সোনার তরী','কবিতা: খেয়া-পারের তরণী','কবিতা: আবার আসিব ফিরে','কবিতা: প্রত্যাবর্তনের লজ্জা','গল্প: অপরিচিতা','গল্প: বিলাসী','গল্প: জাহাজি','প্রবন্ধ: অর্ধাঙ্গিনী','প্রবন্ধ: জীবন ও বৃক্ষ','উপন্যাস: সূর্য দীঘল বাড়ি','নাটক: মানুষ']
+};
+const TECH_INST=['Barguna Govt. Polytechnic Institute','Barisal Govt. Polytechnic Institute','Bhola Govt. Polytechnic Institute','Patuakhali Govt. Polytechnic Institute','Brahmanbaria Govt. Polytechnic Institute','Chandpur Govt. Polytechnic Institute','Chattogram Govt. Polytechnic Institute','Chattogram Mohila Govt. Polytechnic Institute','Cumilla Govt. Polytechnic Institute','Bangladesh Govt. Survey Institute','Coxsbazar Govt. Polytechnic Institute','Feni Govt. Computer Institute','Feni Govt. Polytechnic Institute','Lakshmipur Govt. Polytechnic Institute','Bangladesh Sweden Govt. Polytechnic Institute','Bangladesh Govt. Institute of Glass and Ceramics','Dhaka Govt. Polytechnic Institute','Dhaka Mohila Govt. Polytechnic Institute','Govt. Graphic Arts Institute','Faridpur Govt. Polytechnic Institute','Gopalganj Govt. Polytechnic Institute','Kishoreganj Govt. Polytechnic Institute','Munshiganj Govt. Polytechnic Institute','Narsingdi Govt. Polytechnic Institute','Shariatpur Govt. Polytechnic Institute','Tangail Govt. Polytechnic Institute','Jessore Govt. Polytechnic Institute','Jessore Govt. Survey Institute','Jhenaidah Govt. Polytechnic Institute','Khulna Govt. Polytechnic Institute','Khulna Mohila Govt. Polytechnic Institute','Kushtia Govt. Polytechnic Institute','Magura Govt. Polytechnic Institute','Satkhira Govt. Polytechnic Institute','Mymensing Govt. Polytechnic Institute','Sherpur Govt. Polytechnic Institute','Bogura Govt. Polytechnic Institute','Chapainawabganj Govt. Polytechnic Institute','Naogaon Govt. Polytechnic Institute','Pabna Govt. Polytechnic Institute','Rajshahi Govt. Polytechnic Institute','Rajshahi Mohila Govt. Polytechnic Institute','Rajshahi Govt. Survey Institute','Sirajganj Govt. Polytechnic Institute','Dinajpur Govt. Polytechnic Institute','Kurigram Govt. Polytechnic Institute','Rangpur Govt. Polytechnic Institute','Thakurgaon Govt. Polytechnic Institute','Habiganj Govt. Polytechnic Institute','Moulvibazar Govt. Polytechnic Institute','Sylhet Govt. Polytechnic Institute'];
+/* [category, Bangla name, English name, Bangla district, English district] — 708 government colleges (A/B/C/D) */
+const COL_INST=[
+["A", "ঢাকা কলেজ", "Dhaka College", "ঢাকা", "Dhaka"],
+["A", "চট্টগ্রাম কলেজ", "Chattogram College", "চট্টগ্রাম", "Chattogram"],
+["A", "ইডেন মহিলা কলেজ", "Eden Mohila College", "ঢাকা", "Dhaka"],
+["A", "রাজশাহী কলেজ", "Rajshahi College", "রাজশাহী", "Rajshahi"],
+["A", "সরকারি হাজী মুহম্মদ মহসিন কলেজ", "Government Haji Muhammad Mohsin College", "চট্টগ্রাম", "Chattogram"],
+["A", "কবি নজরুল সরকারি কলেজ", "Kabi Nazrul Government College", "ঢাকা", "Dhaka"],
+["A", "সরকারি ব্রজমোহন কলেজ", "Government Brajamohan College", "বরিশাল", "Barishal"],
+["A", "মুরারি চাঁদ কলেজ", "Murari Chanod College", "সিলেট", "Sylhet"],
+["A", "সরকারি এডওয়ার্ড কলেজ", "Government Edward College", "পাবনা", "Pabna"],
+["A", "কুমিল্লা ভিক্টোরিয়া সরকারি কলেজ", "Kumila Victoria Government College", "কুমিল্লা", "Cumilla"],
+["A", "সরকারি ব্রজলাল কলেজ", "Government Brajalal College", "খুলনা", "Khulna"],
+["A", "আনন্দমোহন কলেজ", "Anondomohon College", "ময়মনসিংহ", "Mymensingh"],
+["A", "কারমাইকেল কলেজ", "Carmichael College", "রংপুর", "Rangpur"],
+["A", "সরকারি রাজেন্দ্র কলেজ", "Government Rajendr College", "ফরিদপুর", "Faridpur"],
+["A", "ফেনী সরকারি কলেজ", "Feni Government College", "ফেনী", "Feni"],
+["A", "সরকারি সা'দত কলেজ", "Government Sa'dot College", "টাঙ্গাইল", "Tangail"],
+["A", "বৃন্দাবন সরকারি কলেজ", "Brindabon Government College", "হবিগঞ্জ", "Habiganj"],
+["A", "সরকারি আজিজুল হক কলেজ", "Government Ajijul Haque College", "বগুড়া", "Bogura"],
+["A", "সিরাজগঞ্জ সরকারি কলেজ", "Sirajganj Government College", "সিরাজগঞ্জ", "Sirajganj"],
+["A", "সরকারি মাইকেল মধুসূদন কলেজ", "Government Maikel Modhusudon College", "যশোর", "Jashore"],
+["A", "সরকারি দেবেন্দ্র কলেজ", "Government Debendr College", "মানিকগঞ্জ", "Manikganj"],
+["A", "দিনাজপুর সরকারি কলেজ", "Dinajopur Government College", "দিনাজপুর", "Dinajpur"],
+["A", "কুমুদিনী সরকারি কলেজ", "Kumudini Government College", "টাঙ্গাইল", "Tangail"],
+["A", "গুরুদয়াল সরকারি কলেজ", "Gurudoyal Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["A", "সরকারি তোলারাম কলেজ", "Government Tolaram College", "নারায়ণগঞ্জ", "Narayanganj"],
+["A", "চাঁদপুর সরকারি কলেজ", "Chanodopur Government College", "চাঁদপুর", "Chandpur"],
+["A", "সরকারি আশেক মাহমুদ কলেজ", "Government Ashek Mahomud College", "জামালপুর", "Jamalpur"],
+["A", "সাতক্ষীরা সরকারি কলেজ", "Satokkhira Government College", "সাতক্ষীরা", "Satkhira"],
+["A", "কুষ্টিয়া সরকারি কলেজ", "Kushtia Government College", "কুষ্টিয়া", "Kushtia"],
+["A", "গাইবান্ধা সরকারি কলেজ", "Gaibandha Government College", "গাইবান্ধা", "Gaibandha"],
+["A", "ব্রাহ্মণবাড়িয়া সরকারি কলেজ", "Brahmanbaria Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["A", "মাদারীপুর সরকারি কলেজ", "Madaripur Government College", "মাদারীপুর", "Madaripur"],
+["A", "নরসিংদী সরকারি কলেজ", "Norosingodi Government College", "নরসিংদী", "Narsingdi"],
+["A", "নেত্রকোনা সরকারি কলেজ", "Netrokona Government College", "নেত্রকোনা", "Netrokona"],
+["A", "সরকারি শহীদ সোহরাওয়ার্দী কলেজ", "Government Shaheed Suhrawardy College", "ঢাকা", "Dhaka"],
+["A", "সরকারি সিটি কলেজ", "Government City College", "চট্টগ্রাম", "Chattogram"],
+["A", "নবাবগঞ্জ সরকারি কলেজ", "Nawabganj Government College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["A", "মৌলভীবাজার সরকারি কলেজ", "Moulobhibajar Government College", "মৌলভীবাজার", "Moulvibazar"],
+["A", "পটুয়াখালী সরকারি কলেজ", "Patuakhali Government College", "পটুয়াখালী", "Patuakhali"],
+["A", "নীলফামারী সরকারি কলেজ", "Nilofamari Government College", "নীলফামারী", "Nilphamari"],
+["A", "ঠাকুরগাঁও সরকারি কলেজ", "Thakuroganoo Government College", "ঠাকুরগাঁও", "Thakurgaon"],
+["A", "সরকারি কেশব চন্দ্র কলেজ", "Government Keshob Chondr College", "ঝিনাইদহ", "Jhenaidah"],
+["A", "রাজবাড়ী সরকারি কলেজ", "Rajbari Government College", "রাজবাড়ী", "Rajbari"],
+["A", "কুড়িগ্রাম সরকারি কলেজ", "Kurigram Government College", "কুড়িগ্রাম", "Kurigram"],
+["A", "সরকারি বাঙলা কলেজ", "Government Bangola College", "ঢাকা", "Dhaka"],
+["A", "ভোলা সরকারি কলেজ", "Bhola Government College", "ভোলা", "Bhola"],
+["A", "নোয়াখালী সরকারি কলেজ", "Noakhali Government College", "নোয়াখালী", "Noakhali"],
+["A", "রংপুর সরকারি কলেজ", "Rngpur Government College", "রংপুর", "Rangpur"],
+["A", "শেরপুর সরকারি কলেজ", "Sheropur Government College", "শেরপুর", "Sherpur"],
+["A", "সরকারি সৈয়দ হাতেম আলী কলেজ", "Government Syed Hatem Ali College", "বরিশাল", "Barishal"],
+["A", "ভাওয়াল বদরে আলম সরকারি কলেজ", "Bhaoyal Bodore Alom Government College", "গাজীপুর", "Gazipur"],
+["A", "সরকারি শাহ সুলতান কলেজ", "Government Shah Sulotan College", "বগুড়া", "Bogura"],
+["A", "সরকারি তিতুমীর কলেজ", "Government Titumir College", "ঢাকা", "Dhaka"],
+["A", "নওগাঁ সরকারি কলেজ", "Noogan Government College", "নওগাঁ", "Naogaon"],
+["A", "সরকারি পিসি কলেজ", "Government Pisi College", "বাগেরহাট", "Bagerhat"],
+["A", "সরকারি হরগঙ্গা কলেজ", "Government Horogonga College", "মুন্সিগঞ্জ", "Munshiganj"],
+["A", "খুলনা সরকারি মহিলা কলেজ", "Khulona Government Mohila College", "খুলনা", "Khulna"],
+["A", "চৌমুহনী সালেহ আহমেদ কলেজ", "Choumuhoni Saleh Ahmed College", "নোয়াখালী", "Noakhali"],
+["A", "সুনামগঞ্জ সরকারি কলেজ", "Sunamogonj Government College", "সুনামগঞ্জ", "Sunamganj"],
+["A", "বেগম বদরুন্নেছা সরকারি মহিলা কলেজ", "Begum Bodorunechha Government Mohila College", "ঢাকা", "Dhaka"],
+["A", "গোপালগঞ্জ সরকারি কলেজ", "Gopalogonj Government College", "গোপালগঞ্জ", "Gopalganj"],
+["A", "নবাব সিরাজ-উদ-দৌলা সরকারি কলেজ", "Nobab Siraj-Ud-Doula Government College", "নাটোর", "Natore"],
+["A", "সরকারি সোহরাওয়ার্দী কলেজ", "Government Suhrawardy College", "পিরোজপুর", "Pirojpur"],
+["A", "সরকারি মাওলানা মোহাম্মদ আলী কলেজ", "Government Maulana Mohammad Ali College", "টাঙ্গাইল", "Tangail"],
+["A", "মুমিনুন্নিসা সরকারি মহিলা কলেজ", "Muminunisa Government Mohila College", "ময়মনসিংহ", "Mymensingh"],
+["A", "কক্সবাজার সরকারি কলেজ", "Koksobajar Government College", "কক্সবাজার", "Cox's Bazar"],
+["A", "রাজশাহী সরকারি মহিলা কলেজ", "Rajshahi Government Mohila College", "রাজশাহী", "Rajshahi"],
+["A", "পটিয়া সরকারি কলেজ", "Potiya Government College", "চট্টগ্রাম", "Chattogram"],
+["A", "চুয়াডাঙ্গা সরকারি কলেজ", "Chuadanga Government College", "চুয়াডাঙ্গা", "Chuadanga"],
+["A", "জয়পুরহাট সরকারি কলেজ", "Joypurhat Government College", "জয়পুরহাট", "Joypurhat"],
+["A", "লক্ষ্মীপুর সরকারি কলেজ", "Lokkhmipur Government College", "লক্ষ্মীপুর", "Lakshmipur"],
+["A", "রাঙ্গামাটি সরকারি কলেজ", "Rangamati Government College", "রাঙ্গামাটি", "Rangamati"],
+["A", "নিউ গভঃ ডিগ্রী কলেজ", "New Govt. Degree College", "রাজশাহী", "Rajshahi"],
+["A", "যশোর সরকারি সিটি কলেজ", "Joshor Government City College", "যশোর", "Jashore"],
+["A", "কিশোরগঞ্জ সরকারি মহিলা কলেজ", "Kishorogonj Government Mohila College", "কিশোরগঞ্জ", "Kishoreganj"],
+["A", "সরকারি শহীদ আসাদ কলেজ", "Government Shaheed Asad College", "নরসিংদী", "Narsingdi"],
+["A", "টঙ্গী সরকারি কলেজ", "Tongi Government College", "গাজীপুর", "Gazipur"],
+["A", "শরীয়তপুর সরকারি কলেজ", "Shariatpur Government College", "শরীয়তপুর", "Shariatpur"],
+["A", "লালমাটিয়া সরকারি মহিলা কলেজ", "Lalmatia Government Mohila College", "ঢাকা", "Dhaka"],
+["A", "সাভার সরকারি কলেজ, সাভার", "Savar Government College, Savar", "ঢাকা", "Dhaka"],
+["A", "সরকারি আলিমুদ্দিন ডিগ্রি কলেজ", "Government Alimuddin Degree College", "লালমনিরহাট", "Lalmonirhat"],
+["B", "নড়াইল সরকারি ভিক্টোরিয়া কলেজ", "Narail Government Victoria College", "নড়াইল", "Narail"],
+["B", "ইসলামিয়া সরকারি কলেজ", "Islamia Government College", "সিরাজগঞ্জ", "Sirajganj"],
+["B", "সিলেট সরকারি মহিলা কলেজ", "Silet Government Mohila College", "সিলেট", "Sylhet"],
+["B", "সরকারি হোসেন শহীদ সোহরাওয়ার্দী কলেজ", "Government Hossain Shaheed Suhrawardy College", "মাগুরা", "Magura"],
+["B", "নওয়াব ফয়জুন্নেছা সরকারি কলেজ", "Nooyab Foyzunnesa Government College", "কুমিল্লা", "Cumilla"],
+["B", "সরকারি কমার্স কলেজ", "Government Commerce College", "চট্টগ্রাম", "Chattogram"],
+["B", "ইবরাহীম খাঁ সরকারি কলেজ", "Ibrahim Khan Government College", "টাঙ্গাইল", "Tangail"],
+["B", "সাতকানিয়া সরকারি কলেজ", "Satokaniya Government College", "চট্টগ্রাম", "Chattogram"],
+["B", "বরিশাল সরকারি মহিলা কলেজ", "Barishal Government Mohila College", "বরিশাল", "Barishal"],
+["B", "চট্টগ্রাম সরকারি মহিলা কলেজ", "Chattogram Government Mohila College", "চট্টগ্রাম", "Chattogram"],
+["B", "রাজশাহী সরকারি সিটি কলেজ", "Rajshahi Government City College", "রাজশাহী", "Rajshahi"],
+["B", "কুমিল্লা সরকারি মহিলা কলেজ", "Kumila Government Mohila College", "কুমিল্লা", "Cumilla"],
+["B", "ঈশ্বরদী সরকারি কলেজ", "Ishborodi Government College", "পাবনা", "Pabna"],
+["B", "পীরগঞ্জ সরকারি কলেজ", "Pirogonj Government College", "ঠাকুরগাঁও", "Thakurgaon"],
+["B", "বরিশাল সরকারি কলেজ", "Barishal Government College", "বরিশাল", "Barishal"],
+["B", "সরকারি মজিবর রহমান ভাণ্ডারী মহিলা কলেজ", "Government Mojibor Rahman Bhandari Mohila College", "বগুড়া", "Bogura"],
+["B", "লালমনিরহাট সরকারি কলেজ", "Lalomonirohat Government College", "লালমনিরহাট", "Lalmonirhat"],
+["B", "নারায়ণগঞ্জ সরকারি মহিলা কলেজ", "Narayanganj Government Mohila College", "নারায়ণগঞ্জ", "Narayanganj"],
+["B", "মকবুলার রহমান সরকারি কলেজ", "Mokobular Rahman Government College", "পঞ্চগড়", "Panchagarh"],
+["B", "কাজী মাহবুব উল্লাহ (কে এম) কলেজ", "Kazi Mahobub Ullah (K. M.) College", "ফরিদপুর", "Faridpur"],
+["B", "যশোর সরকারি মহিলা কলেজ", "Joshor Government Mohila College", "যশোর", "Jashore"],
+["B", "দিনাজপুর সরকারি মহিলা কলেজ", "Dinajopur Government Mohila College", "দিনাজপুর", "Dinajpur"],
+["B", "সরকারি সারদা সুন্দরী কলেজ", "Government Saroda Sundori College", "ফরিদপুর", "Faridpur"],
+["B", "শহীদ স্মৃতি সরকারি কলেজ", "Shaheed Smriti Government College", "ময়মনসিংহ", "Mymensingh"],
+["B", "সরকারি শহিদ বুলবুল কলেজ", "Government Shohid Bulobul College", "পাবনা", "Pabna"],
+["B", "বিয়ানীবাজার সরকারি কলেজ", "Biyanibazar Government College", "সিলেট", "Sylhet"],
+["B", "বরগুনা সরকারি কলেজ", "Boroguna Government College", "বরগুনা", "Barguna"],
+["B", "শ্রীমঙ্গল সরকারি কলেজ", "Shrimongol Government College", "মৌলভীবাজার", "Moulvibazar"],
+["B", "সরকারি সুন্দরবন আদর্শ কলেজ", "Government Sundorobon Adarsha College", "খুলনা", "Khulna"],
+["B", "পাংশা সরকারি কলেজ", "Pangosha Government College", "রাজবাড়ী", "Rajbari"],
+["B", "সরকারি আকবর আলী কলেজ", "Government Akbar Ali College", "সিরাজগঞ্জ", "Sirajganj"],
+["B", "নোয়াখালী সরকারি মহিলা কলেজ", "Noakhali Government Mohila College", "নোয়াখালী", "Noakhali"],
+["B", "ধামরাই সরকারি কলেজ", "Dhamrai Government College", "ঢাকা", "Dhaka"],
+["B", "সাপাহার সরকারি কলেজ", "Sapahar Government College", "নওগাঁ", "Naogaon"],
+["B", "বান্দরবান সরকারি কলেজ", "Bandoroban Government College", "বান্দরবান", "Bandarban"],
+["B", "মেহেরপুর সরকারি কলেজ", "Meheropur Government College", "মেহেরপুর", "Meherpur"],
+["B", "মৌলভীবাজার সরকারি মহিলা কলেজ", "Moulobhibajar Government Mohila College", "মৌলভীবাজার", "Moulvibazar"],
+["B", "সরকারি জিল্লুর রহমান মহিলা কলেজ", "Government Jilur Rahman Mohila College", "কিশোরগঞ্জ", "Kishoreganj"],
+["B", "গভর্নমেন্ট কলেজ অব অ্যাপ্লাইড হিউম্যান সায়েন্স", "Government College Ob Applied Human Science", "ঢাকা", "Dhaka"],
+["B", "সরকারি বেগম রোকেয়া কলেজ", "Government Begum Rokeya College", "রংপুর", "Rangpur"],
+["B", "সিলেট সরকারি কলেজ", "Silet Government College", "সিলেট", "Sylhet"],
+["B", "ঝালকাঠি সরকারি কলেজ", "Jhalokathi Government College", "ঝালকাঠি", "Jhalokati"],
+["B", "শাহজাদপুর সরকারি কলেজ", "Shahojadopur Government College", "সিরাজগঞ্জ", "Sirajganj"],
+["B", "গৌরীপুর সরকারি কলেজ", "Gouripur Government College", "ময়মনসিংহ", "Mymensingh"],
+["B", "কুষ্টিয়া সরকারি মহিলা কলেজ", "Kushtia Government Mohila College", "কুষ্টিয়া", "Kushtia"],
+["B", "সরকারি জাহেদা সফির মহিলা কলেজ", "Government Jaheda Sofir Mohila College", "জামালপুর", "Jamalpur"],
+["B", "কুমিল্লা সরকারি কলেজ", "Kumila Government College", "কুমিল্লা", "Cumilla"],
+["B", "চরফ্যাশন সরকারি কলেজ", "Chorofyashon Government College", "ভোলা", "Bhola"],
+["B", "সরকারি হাজী মুহাম্মদ মুহসিন কলেজ", "Government Haji Muhammad Muhosin College", "খুলনা", "Khulna"],
+["B", "সরকারি পাইওনিয়ার মহিলা কলেজ", "Government Paioniyar Mohila College", "খুলনা", "Khulna"],
+["B", "শ্রীনগর সরকারি কলেজ", "Shrinogor Government College", "মুন্সিগঞ্জ", "Munshiganj"],
+["B", "নরসিংদী সরকারি মহিলা কলেজ", "Norosingodi Government Mohila College", "নরসিংদী", "Narsingdi"],
+["B", "সরকারি সফর আলী কলেজ", "Government Sofor Ali College", "নারায়ণগঞ্জ", "Narayanganj"],
+["B", "কালিয়াকৈর সরকারি কলেজ", "Kaliyakoir Government College", "গাজীপুর", "Gazipur"],
+["B", "সরকারি দোহার নবাবগঞ্জ কলেজ", "Government Dohar Nawabganj College", "ঢাকা", "Dhaka"],
+["B", "সরকারি হাজী আসমত কলেজ", "Government Haji Asomot College", "কিশোরগঞ্জ", "Kishoreganj"],
+["B", "হাটহাজারী সরকারি কলেজ", "Hatohajari Government College", "চট্টগ্রাম", "Chattogram"],
+["B", "ভেড়ামারা সরকারি কলেজ", "Bhedamara Government College", "কুষ্টিয়া", "Kushtia"],
+["B", "চকরিয়া ডিগ্রি কলেজ", "Chokoriya Degree College", "কক্সবাজার", "Cox's Bazar"],
+["B", "শ্রীপুর সরকারি কলেজ", "Sreepur Government College", "গাজীপুর", "Gazipur"],
+["B", "ঢাকা দক্ষিণ ডিগ্রি কলেজ", "Dhaka South Degree College", "সিলেট", "Sylhet"],
+["B", "সরকারি শাহ আব্দুর রউফ কলেজ", "Government Shah Abdur Rauf College", "রংপুর", "Rangpur"],
+["B", "সোনারগাঁও সরকারি কলেজ", "Sonaroganoo Government College", "নারায়ণগঞ্জ", "Narayanganj"],
+["B", "জলঢাকা ডিগ্রি মহাবিদ্যালয়", "Jolodhaka Degree Mahavidyalaya", "নীলফামারী", "Nilphamari"],
+["B", "কেন্দুয়া সরকারি কলেজ", "Kenduya Government College", "নেত্রকোনা", "Netrokona"],
+["B", "সরকারি শামসুর রহমান কলেজ", "Government Shamsur Rahman College", "শরীয়তপুর", "Shariatpur"],
+["B", "কুমারখালী সরকারি কলেজ", "Kumarkhali Government College", "কুষ্টিয়া", "Kushtia"],
+["B", "হাজীগঞ্জ মডেল সরকারি কলেজ", "Hajigonj Model Government College", "চাঁদপুর", "Chandpur"],
+["B", "মহাদেবপুর ইউনিয়ন ডিগ্রি কলেজ", "Mahadebpur Union Degree College", "মানিকগঞ্জ", "Manikganj"],
+["B", "দক্ষিণ সুরমা সরকারি কলেজ", "South Suroma Government College", "সিলেট", "Sylhet"],
+["B", "বীরগঞ্জ সরকারি ডিগ্রি কলেজ", "Birogonj Government Degree College", "দিনাজপুর", "Dinajpur"],
+["B", "ইসলামপুর সরকারি কলেজ", "Isolamopur Government College", "জামালপুর", "Jamalpur"],
+["B", "কাহালু ডিগ্রি মহাবিদ্যালয়", "Kahalu Degree Mahavidyalaya", "বগুড়া", "Bogura"],
+["B", "সরকারি মদন মোহন কলেজ", "Government Modon Mohon College", "সিলেট", "Sylhet"],
+["C", "ছাগলনাইয়া সরকারি কলেজ", "Chhagolonaiya Government College", "ফেনী", "Feni"],
+["C", "পরশুরাম সরকারি কলেজ", "Poroshuram Government College", "ফেনী", "Feni"],
+["C", "ফুলগাজী সরকারি কলেজ", "Fulogaji Government College", "ফেনী", "Feni"],
+["C", "দাগনভূঞা সরকারি ইকবাল মেমোরিয়াল কলেজ", "Dagonobhuna Government Iqbal Memorial College", "ফেনী", "Feni"],
+["C", "সোনাগাজী সরকারি কলেজ", "Sonagaji Government College", "ফেনী", "Feni"],
+["C", "সরকারি জয়বাংলা কলেজ", "Government Joyobangola College", "ফেনী", "Feni"],
+["C", "সন্দ্বীপ সরকারি হাজী এ.বি. কলেজ", "Sondbip Government Haji A..B.. College", "চট্টগ্রাম", "Chattogram"],
+["C", "ফটিকছড়ি সরকারি কলেজ", "Fotikochhodi Government College", "চট্টগ্রাম", "Chattogram"],
+["C", "রাউজান সরকারি কলেজ", "Raujan Government College", "চট্টগ্রাম", "Chattogram"],
+["C", "রাঙ্গুনিয়া সরকারি কলেজ", "Ranguniya Government College", "চট্টগ্রাম", "Chattogram"],
+["C", "বোয়ালখালী সিরাজুল ইসলাম সরকারি ডিগ্রি কলেজ", "Boyalokhali Sirajul Islam Government Degree College", "চট্টগ্রাম", "Chattogram"],
+["C", "আনোয়ারা সরকারি কলেজ", "Anoyara Government College", "চট্টগ্রাম", "Chattogram"],
+["C", "বাঁশখালী সরকারি আলাওল কলেজ", "Banoshokhali Government Alaol College", "চট্টগ্রাম", "Chattogram"],
+["C", "লোহাগাড়া সরকারি কলেজ", "Lohagada Government College", "চট্টগ্রাম", "Chattogram"],
+["C", "চন্দনাইশ সরকারি গাছবাড়িয়া কলেজ", "Chondonaish Government Gachhobadiya College", "চট্টগ্রাম", "Chattogram"],
+["C", "মিরসরাই সরকারি কলেজ", "Mirosorai Government College", "চট্টগ্রাম", "Chattogram"],
+["C", "সীতাকুণ্ড সরকারি মহিলা কলেজ", "Sitakund Government Mohila College", "চট্টগ্রাম", "Chattogram"],
+["C", "কুতুবদিয়া সরকারি কলেজ", "Kutubodiya Government College", "কক্সবাজার", "Cox's Bazar"],
+["C", "মহেশখালী সরকারি কলেজ", "Moheshokhali Government College", "কক্সবাজার", "Cox's Bazar"],
+["C", "টেকনাফ সরকারি কলেজ", "Tekonaf Government College", "কক্সবাজার", "Cox's Bazar"],
+["C", "উখিয়া সরকারি কলেজ", "Ukhiya Government College", "কক্সবাজার", "Cox's Bazar"],
+["C", "রামু সরকারি কলেজ", "Ramu Government College", "কক্সবাজার", "Cox's Bazar"],
+["C", "পেকুয়া সরকারি কলেজ", "Pekuya Government College", "কক্সবাজার", "Cox's Bazar"],
+["C", "খাগড়াছড়ি সরকারি কলেজ", "Khagrachhari Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "খাগড়াছড়ি সরকারি মহিলা কলেজ", "Khagrachhari Government Mohila College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "দিঘীনালা সরকারি কলেজ", "Dighinala Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "পানছড়ি সরকারি কলেজ", "Panochhodi Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "মাটিরাঙ্গা সরকারি কলেজ", "Matiranga Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "রামগড় সরকারি কলেজ", "Ramogod Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "মানিকছড়ি গিরি মৈত্রী সরকারি কলেজ", "Manikochhodi Giri Moitri Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "মহালছড়ি সরকারি কলেজ", "Mohalochhodi Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "লক্ষ্মীছড়ি সরকারি কলেজ", "Lokkhmichhodi Government College", "খাগড়াছড়ি", "Khagrachhari"],
+["C", "রাঙ্গামাটি সরকারি মহিলা কলেজ", "Rangamati Government Mohila College", "রাঙ্গামাটি", "Rangamati"],
+["C", "কাচালং সরকারি কলেজ, বাঘাইছড়ি", "Kachalng Government College, Baghaichhodi", "রাঙ্গামাটি", "Rangamati"],
+["C", "কর্ণফুলী সরকারি কলেজ, কাপ্তাই", "Kornofuli Government College, Kaptai", "রাঙ্গামাটি", "Rangamati"],
+["C", "কাউখালী সরকারি কলেজ", "Kaukhali Government College", "রাঙ্গামাটি", "Rangamati"],
+["C", "নানিয়ারচর সরকারি কলেজ", "Naniyarochor Government College", "রাঙ্গামাটি", "Rangamati"],
+["C", "লংগদু সরকারি কলেজ", "Lnggodu Government College", "রাঙ্গামাটি", "Rangamati"],
+["C", "বরকল সরকারি কলেজ", "Borokol Government College", "রাঙ্গামাটি", "Rangamati"],
+["C", "বিলাইছড়ি সরকারি কলেজ", "Bilaichhodi Government College", "রাঙ্গামাটি", "Rangamati"],
+["C", "রাজস্থলী সরকারি কলেজ", "Rajostholi Government College", "রাঙ্গামাটি", "Rangamati"],
+["C", "বান্দরবান সরকারি মহিলা কলেজ", "Bandoroban Government Mohila College", "বান্দরবান", "Bandarban"],
+["C", "লামা সরকারি মাতামুহুরী কলেজ", "Lama Government Matamuhuri College", "বান্দরবান", "Bandarban"],
+["C", "রুমা সরকারি সাঙ্গু কলেজ", "Ruma Government Sangu College", "বান্দরবান", "Bandarban"],
+["C", "থানচি সরকারি কলেজ", "Thanochi Government College", "বান্দরবান", "Bandarban"],
+["C", "রোয়াংছড়ি সরকারি কলেজ", "Royangochhodi Government College", "বান্দরবান", "Bandarban"],
+["C", "আলীকদম সরকারি কলেজ", "Alikodom Government College", "বান্দরবান", "Bandarban"],
+["C", "নাইক্ষ্যংছড়ি হাজী এম এ কালাম সরকারি কলেজ", "Naikkhyngchhodi Haji M. A. Kalam Government College", "বান্দরবান", "Bandarban"],
+["C", "রায়পুর সরকারি কলেজ", "Rayopur Government College", "লক্ষ্মীপুর", "Lakshmipur"],
+["C", "রামগঞ্জ সরকারি কলেজ", "Ramogonj Government College", "লক্ষ্মীপুর", "Lakshmipur"],
+["C", "রামগতি আ. স. ম. আবদুর রব সরকারি কলেজ", "Ramogoti A. S. M. Abdur Rob Government College", "লক্ষ্মীপুর", "Lakshmipur"],
+["C", "কমলনগর সরকারি কলেজ", "Komolonogor Government College", "লক্ষ্মীপুর", "Lakshmipur"],
+["C", "সরকারি মুজিব কলেজ, কোম্পানীগঞ্জ", "Government Mujib College, Companiganj", "নোয়াখালী", "Noakhali"],
+["C", "কবিরহাট সরকারি কলেজ", "Kobirohat Government College", "নোয়াখালী", "Noakhali"],
+["C", "সেনবাগ সরকারি কলেজ", "Senobag Government College", "নোয়াখালী", "Noakhali"],
+["C", "সোনাইমুড়ী সরকারি কলেজ", "Sonaimudi Government College", "নোয়াখালী", "Noakhali"],
+["C", "চাটখিল পাঁচগাঁও মাহবুব সরকারি কলেজ", "Chatokhil Panochoganoo Mahobub Government College", "নোয়াখালী", "Noakhali"],
+["C", "দ্বীপ সরকারি কলেজ, হাতিয়া", "Dbip Government College, Hatiya", "নোয়াখালী", "Noakhali"],
+["C", "সুবর্ণচর সৈকত সরকারি কলেজ", "Subornochor Soikot Government College", "নোয়াখালী", "Noakhali"],
+["C", "ফরিদগঞ্জ বঙ্গবন্ধু সরকারি কলেজ", "Foridogonj Bangabandhu Government College", "চাঁদপুর", "Chandpur"],
+["C", "কচুয়া বঙ্গবন্ধু সরকারি ডিগ্রি কলেজ", "Kochuya Bangabandhu Government Degree College", "চাঁদপুর", "Chandpur"],
+["C", "মতলব সরকারি ডিগ্রি কলেজ", "Motolob Government Degree College", "চাঁদপুর", "Chandpur"],
+["C", "ছেংগারচর সরকারি ডিগ্রি কলেজ", "Chhengogarochor Government Degree College", "চাঁদপুর", "Chandpur"],
+["C", "শাহরাস্তি সরকারি করফুলেন্নেছা সরকারি মহিলা কলেজ", "Shahorasti Government Korofulenechha Government Mohila College", "চাঁদপুর", "Chandpur"],
+["C", "হাইমচর সরকারি মহাবিদ্যালয়", "Haimochor Government Mahavidyalaya", "চাঁদপুর", "Chandpur"],
+["C", "দাউদকান্দি সরকারি কলেজ", "Daudokandi Government College", "কুমিল্লা", "Cumilla"],
+["C", "চান্দিনা রেদোয়ান আহমেদ সরকারি কলেজ", "Chandina Redoyan Ahmed Government College", "কুমিল্লা", "Cumilla"],
+["C", "দেবিদ্বার সুজাত আলী সরকারি কলেজ", "Debidbar Sujat Ali Government College", "কুমিল্লা", "Cumilla"],
+["C", "মুরাদনগর কাজী নোমান আহমেদ সরকারি কলেজ", "Muradonogor Kazi Noman Ahmed Government College", "কুমিল্লা", "Cumilla"],
+["C", "বুড়িচং সরকারি এরশাদ ডিগ্রি কলেজ", "Budichng Government Eroshad Degree College", "কুমিল্লা", "Cumilla"],
+["C", "ব্রাহ্মণপাড়া মোশাররফ হোসেন খান চৌধুরী সরকারি কলেজ", "Brahmonopada Mosharorof Hossain Khan Chowdhury Government College", "কুমিল্লা", "Cumilla"],
+["C", "হোমনা সরকারি কলেজ", "Homona Government College", "কুমিল্লা", "Cumilla"],
+["C", "মেঘনা মানিকারচর বঙ্গবন্ধু সরকারি কলেজ", "Meghona Manikarochor Bangabandhu Government College", "কুমিল্লা", "Cumilla"],
+["C", "তিতাস মেহনাজ হোসেন মীম আদর্শ সরকারি কলেজ", "Titas Mehonaj Hossain Mim Adarsha Government College", "কুমিল্লা", "Cumilla"],
+["C", "চৌদ্দগ্রাম সরকারি কলেজ", "Choudogram Government College", "কুমিল্লা", "Cumilla"],
+["C", "নাঙ্গলকোট হাসান মেমোরিয়াল সরকারি কলেজ", "Nangolokot Hasan Memorial Government College", "কুমিল্লা", "Cumilla"],
+["C", "মনোহরগঞ্জ সরকারি কলেজ", "Monohorogonj Government College", "কুমিল্লা", "Cumilla"],
+["C", "বরুড়া সরকারি কলেজ", "Boruda Government College", "কুমিল্লা", "Cumilla"],
+["C", "আশুগঞ্জ ফিরোজ মিয়া সরকারি কলেজ", "Ashugonj Firoj Mia Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "সরাইল সরকারি কলেজ", "Sarail Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "নাসিরনগর সরকারি কলেজ", "Nasironogor Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "নবীনগর সরকারি কলেজ", "Nobinogor Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "বাঞ্ছারামপুর সরকারি কলেজ", "Banchharamopur Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "কসবা সরকারি টি. আলী কলেজ", "Kosoba Government Ti. Ali College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "আখাউড়া শহীদ স্মৃতি সরকারি কলেজ", "Akhauda Shaheed Smriti Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "বিজয়নগর কাজী মোহাম্মদ শফিকুল ইসলাম সরকারি কলেজ", "Bijoyonogor Kazi Mohammad Shofikul Islam Government College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "কেরানীগঞ্জ সরকারি ইস্পাহানি কলেজ", "Keranigonj Government Ispahani College", "ঢাকা", "Dhaka"],
+["C", "দোহার পদ্মা সরকারি কলেজ", "Dohar Podma Government College", "ঢাকা", "Dhaka"],
+["C", "নবাবগঞ্জ সরকারি কলেজ", "Nawabganj Government College", "ঢাকা", "Dhaka"],
+["C", "কালীগঞ্জ সরকারি শ্রমিক কলেজ", "Kaliganj Government Shromik College", "গাজীপুর", "Gazipur"],
+["C", "কাপাসিয়া সরকারি কলেজ", "Kapasiya Government College", "গাজীপুর", "Gazipur"],
+["C", "আড়াইহাজার সরকারি কলেজ", "Adaihajar Government College", "নারায়ণগঞ্জ", "Narayanganj"],
+["C", "রূপগঞ্জ সরকারি মুড়াপাড়া কলেজ", "Rupogonj Government Mudapada College", "নারায়ণগঞ্জ", "Narayanganj"],
+["C", "বন্দর সরকারি কদম রসুল কলেজ", "Bondor Government Kodom Rosul College", "নারায়ণগঞ্জ", "Narayanganj"],
+["C", "পলাশ সরকারি শিল্পাঞ্চল কলেজ", "Polash Government Industrial Area College", "নরসিংদী", "Narsingdi"],
+["C", "শিবপুর সরকারি শহীদ আসাদ কলেজ", "Shibopur Government Shaheed Asad College", "নরসিংদী", "Narsingdi"],
+["C", "রায়পুরা সরকারি কলেজ", "Rayopura Government College", "নরসিংদী", "Narsingdi"],
+["C", "বেলাব সরকারি হোসেন আলী কলেজ", "Belab Government Hossain Ali College", "নরসিংদী", "Narsingdi"],
+["C", "মনোহরদী সরকারি কলেজ", "Monohorodi Government College", "নরসিংদী", "Narsingdi"],
+["C", "গজারিয়া সরকারি কলেজ", "Gazaria Government College", "মুন্সিগঞ্জ", "Munshiganj"],
+["C", "টঙ্গীবাড়ী বিক্রমপুর টঙ্গীবাড়ী সরকারি কলেজ", "Tongibadi Bikrampur Tongibadi Government College", "মুন্সিগঞ্জ", "Munshiganj"],
+["C", "লৌহজং সরকারি কলেজ", "Louhojng Government College", "মুন্সিগঞ্জ", "Munshiganj"],
+["C", "সিরাজদিখান সরকারি বিক্রমপুর কে বি ডিগ্রি কলেজ", "Sirajodikhan Government Bikrampur K. B. Degree College", "মুন্সিগঞ্জ", "Munshiganj"],
+["C", "সিংগাইর সরকারি কলেজ", "Singair Government College", "মানিকগঞ্জ", "Manikganj"],
+["C", "হরিরামপুর সরকারি বিচারপতি নুরুল ইসলাম কলেজ", "Horiramopur Government Bicharopoti Nurul Islam College", "মানিকগঞ্জ", "Manikganj"],
+["C", "ঘিওর সরকারি কলেজ", "Ghior Government College", "মানিকগঞ্জ", "Manikganj"],
+["C", "দৌলতপুর সরকারি মতিলাল ডিগ্রি কলেজ", "Daulatpur Government Motilal Degree College", "মানিকগঞ্জ", "Manikganj"],
+["C", "শিবালয় সরকারি মহাদেবপুর ইউনিয়ন কলেজ", "Shibaloy Government Mahadebpur Union College", "মানিকগঞ্জ", "Manikganj"],
+["C", "সাটুরিয়া সরকারি ভি. সি. সি. কলেজ", "Saturiya Government V.. C.. C.. College", "মানিকগঞ্জ", "Manikganj"],
+["C", "গোয়ালন্দ সরকারি কামরুল ইসলাম কলেজ", "Goyalond Government Kamorul Islam College", "রাজবাড়ী", "Rajbari"],
+["C", "কালুখালী সরকারি কলেজ", "Kalukhali Government College", "রাজবাড়ী", "Rajbari"],
+["C", "বালিয়াকান্দি সরকারি কলেজ", "Baliyakandi Government College", "রাজবাড়ী", "Rajbari"],
+["C", "বোয়ালমারী সরকারি কলেজ", "Boyalomari Government College", "ফরিদপুর", "Faridpur"],
+["C", "আলফাডাঙ্গা সরকারি কলেজ", "Alofadanga Government College", "ফরিদপুর", "Faridpur"],
+["C", "মধুখালী সরকারি আইনউদ্দিন কলেজ", "Modhukhali Government Ainoudin College", "ফরিদপুর", "Faridpur"],
+["C", "নগরকান্দা সরকারি এম. এন. একাডেমি কলেজ", "Nogorokanda Government M.. N.. Academy College", "ফরিদপুর", "Faridpur"],
+["C", "সালথা সরকারি কলেজ", "Salotha Government College", "ফরিদপুর", "Faridpur"],
+["C", "সদরপুর সরকারি কলেজ", "Sodoropur Government College", "ফরিদপুর", "Faridpur"],
+["C", "চরভদ্রাসন সরকারি কলেজ", "Chorobhodrason Government College", "ফরিদপুর", "Faridpur"],
+["C", "কোটালীপাড়া সরকারি শেখ লুৎফর রহমান আদর্শ কলেজ", "Kotalipada Government Shekh Lutofor Rahman Adarsha College", "গোপালগঞ্জ", "Gopalganj"],
+["C", "টুঙ্গিপাড়া সরকারি শেখ মুজিবুর রহমান কলেজ", "Tungipada Government Shekh Mujibur Rahman College", "গোপালগঞ্জ", "Gopalganj"],
+["C", "কাশিয়ানী সরকারি রামদিয়া শ্রীকৃষ্ণ কলেজ", "Kashiyani Government Ramodiya Shrikrishn College", "গোপালগঞ্জ", "Gopalganj"],
+["C", "মুকসুদপুর সরকারি কলেজ", "Mukosudopur Government College", "গোপালগঞ্জ", "Gopalganj"],
+["C", "শিবচর সরকারি বরহামগঞ্জ কলেজ", "Shibochor Government Borohamogonj College", "মাদারীপুর", "Madaripur"],
+["C", "রাজৈর সরকারি কলেজ", "Rajoir Government College", "মাদারীপুর", "Madaripur"],
+["C", "কালকিনি সরকারি সৈয়দ আবুল হোসেন কলেজ", "Kalokini Government Syed Abul Hossain College", "মাদারীপুর", "Madaripur"],
+["C", "ডাসার সরকারি শেখ হাসিনা একাডেমি এন্ড উইমেন্স কলেজ", "Dasar Government Shekh Hasina Academy End Uimens College", "মাদারীপুর", "Madaripur"],
+["C", "ভেদরগঞ্জ সরকারি এম এ রেজা কলেজ", "Bhedorogonj Government M. A. Reja College", "শরীয়তপুর", "Shariatpur"],
+["C", "জাজিরা সরকারি বি.কে. নগর বঙ্গবন্ধু কলেজ", "Jajira Government B..K.. City Bangabandhu College", "শরীয়তপুর", "Shariatpur"],
+["C", "নড়িয়া সরকারি কলেজ", "Nodiya Government College", "শরীয়তপুর", "Shariatpur"],
+["C", "ডামুড্যা সরকারি পূর্ব মাদারীপুর কলেজ", "Damudya Government East Madaripur College", "শরীয়তপুর", "Shariatpur"],
+["C", "গোসাইরহাট সরকারি শামসুর রহমান কলেজ", "Gosairohat Government Shamsur Rahman College", "শরীয়তপুর", "Shariatpur"],
+["C", "কালিহাতী সরকারি শামছুল হক কলেজ", "Kalihati Government Shamochhul Haque College", "টাঙ্গাইল", "Tangail"],
+["C", "ঘাটাইল সরকারি জি.বি.জি. কলেজ", "Ghatail Government G..B..G.. College", "টাঙ্গাইল", "Tangail"],
+["C", "মধুপুর সরকারি কলেজ", "Modhupur Government College", "টাঙ্গাইল", "Tangail"],
+["C", "ধনবাড়ী সরকারি কলেজ", "Dhonobadi Government College", "টাঙ্গাইল", "Tangail"],
+["C", "গোপালপুর সরকারি কলেজ", "Gopalopur Government College", "টাঙ্গাইল", "Tangail"],
+["C", "ভূঞাপুর সরকারি ইবরাহীম খাঁ কলেজ", "Bhunapur Government Ibrahim Khan College", "টাঙ্গাইল", "Tangail"],
+["C", "মির্জাপুর সরকারি কলেজ", "Mirjapur Government College", "টাঙ্গাইল", "Tangail"],
+["C", "সখীপুর সরকারি মুজিব কলেজ", "Sokhipur Government Mujib College", "টাঙ্গাইল", "Tangail"],
+["C", "বাসাইল সরকারি এমদাদ হামিদা কলেজ", "Basail Government Emodad Hamida College", "টাঙ্গাইল", "Tangail"],
+["C", "দেলদুয়ার সরকারি সৈয়দ মহব্বত আলী কলেজ", "Deloduyar Government Syed Mohobot Ali College", "টাঙ্গাইল", "Tangail"],
+["C", "নাগরপুর সরকারি কলেজ", "Nagoropur Government College", "টাঙ্গাইল", "Tangail"],
+["C", "পাকুন্দিয়া সরকারি কলেজ", "Pakundiya Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "কটিয়াদী সরকারি কলেজ", "Kotiyadi Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "করিমগঞ্জ সরকারি কলেজ", "Karimganj Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "তাড়াইল সরকারি মুক্তিযোদ্ধা কলেজ", "Tarail Government Muktijoddha College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "হোসেনপুর সরকারি কলেজ", "Hossainpur Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "বাজিতপুর সরকারি কলেজ", "Bajitpur Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "কুলিয়ারচর সরকারি কলেজ", "Kuliyarochor Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "ভৈরব সরকারি জিল্লুর রহমান মহিলা কলেজ", "Bhairab Government Jilur Rahman Mohila College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "নিকলী সরকারি মুক্তিযোদ্ধা আদর্শ কলেজ", "Nikoli Government Muktijoddha Adarsha College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "অষ্টগ্রাম সরকারি রোটারী কলেজ", "Oshtogram Government Rotari College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "ইটনা সরকারি রাষ্ট্রপতি আবদুল হামিদ কলেজ", "Itona Government Rashtropoti Abdul Hamid College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "মিঠামইন সরকারি মুক্তিযোদ্ধা আবদুল হক কলেজ", "Mithamoin Government Muktijoddha Abdul Haque College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "সরিষাবাড়ী সরকারি বঙ্গবন্ধু কলেজ", "Sorishabadi Government Bangabandhu College", "জামালপুর", "Jamalpur"],
+["C", "মেলান্দহ সরকারি কলেজ", "Melandoh Government College", "জামালপুর", "Jamalpur"],
+["C", "মাদারগঞ্জ সরকারি এ. এইচ. জেড কলেজ", "Madarogonj Government A.. H.. Jed College", "জামালপুর", "Jamalpur"],
+["C", "দেওয়ানগঞ্জ সরকারি এ কে মেমোরিয়াল কলেজ", "Deoyanogonj Government A. K. Memorial College", "জামালপুর", "Jamalpur"],
+["C", "বকশীগঞ্জ সরকারি কিয়ামত উল্লাহ কলেজ", "Bokoshigonj Government Kiyamot Ullah College", "জামালপুর", "Jamalpur"],
+["C", "নকলা সরকারি হাজী জালমামুদ কলেজ", "Nokola Government Haji Jalomamud College", "শেরপুর", "Sherpur"],
+["C", "নালিতাবাড়ী সরকারি নাজমুল স্মৃতি কলেজ", "Nalitabadi Government Najomul Smriti College", "শেরপুর", "Sherpur"],
+["C", "শ্রীবরদী সরকারি কলেজ", "Shriborodi Government College", "শেরপুর", "Sherpur"],
+["C", "ঝিনাইগাতী সরকারি আদর্শ মহাবিদ্যালয়", "Jhinaigati Government Adarsha Mahavidyalaya", "শেরপুর", "Sherpur"],
+["C", "ফুলবাড়ীয়া সরকারি কলেজ", "Fulobadiya Government College", "ময়মনসিংহ", "Mymensingh"],
+["C", "ত্রিশাল সরকারি নজরুল কলেজ", "Trishal Government Nazrul College", "ময়মনসিংহ", "Mymensingh"],
+["C", "ভালুকা সরকারি কলেজ", "Bhaluka Government College", "ময়মনসিংহ", "Mymensingh"],
+["C", "গফরগাঁও সরকারি কলেজ", "Goforoganoo Government College", "ময়মনসিংহ", "Mymensingh"],
+["C", "মুক্তাগাছা সরকারি শহীদ স্মৃতি কলেজ", "Muktagachha Government Shaheed Smriti College", "ময়মনসিংহ", "Mymensingh"],
+["C", "ঈশ্বরগঞ্জ সরকারি কলেজ", "Ishborogonj Government College", "ময়মনসিংহ", "Mymensingh"],
+["C", "নান্দাইল সরকারি শহীদ স্মৃতি আদর্শ কলেজ", "Nandail Government Shaheed Smriti Adarsha College", "ময়মনসিংহ", "Mymensingh"],
+["C", "ফুলপুর সরকারি ডিগ্রি কলেজ", "Fulopur Government Degree College", "ময়মনসিংহ", "Mymensingh"],
+["C", "তারাকান্দা সরকারি বঙ্গবন্ধু কলেজ", "Tarakanda Government Bangabandhu College", "ময়মনসিংহ", "Mymensingh"],
+["C", "হালুয়াঘাট সরকারি শহীদ স্মৃতি ডিগ্রি কলেজ", "Haluyaghat Government Shaheed Smriti Degree College", "ময়মনসিংহ", "Mymensingh"],
+["C", "ধোবাউড়া সরকারি আদর্শ ডিগ্রি কলেজ", "Dhobauda Government Adarsha Degree College", "ময়মনসিংহ", "Mymensingh"],
+["C", "পূর্বধলা সরকারি কলেজ", "Purbodhola Government College", "নেত্রকোনা", "Netrokona"],
+["C", "দুর্গাপুর সরকারি সুসং মহাবিদ্যালয়", "Durgapur Government Susng Mahavidyalaya", "নেত্রকোনা", "Netrokona"],
+["C", "কলমাকান্দা সরকারি কলেজ", "Kolomakanda Government College", "নেত্রকোনা", "Netrokona"],
+["C", "বারহাট্টা সরকারি কলেজ", "Barohata Government College", "নেত্রকোনা", "Netrokona"],
+["C", "মোহনগঞ্জ সরকারি কলেজ", "Mohonogonj Government College", "নেত্রকোনা", "Netrokona"],
+["C", "মদন সরকারি হাজী আব্দুল আজিজ খান ডিগ্রি কলেজ", "Modon Government Haji Abdul Ajij Khan Degree College", "নেত্রকোনা", "Netrokona"],
+["C", "খালিয়াজুরী সরকারি কৃষ্ণপুর হাজী আলী আকবর পাবলিক কলেজ", "Khaliyajuri Government Krishnopur Haji Ali Akbar Public College", "নেত্রকোনা", "Netrokona"],
+["C", "আটপাড়া সরকারি তেলিগাতী ডিগ্রি কলেজ", "Atopada Government Teligati Degree College", "নেত্রকোনা", "Netrokona"],
+["C", "কানাইঘাট সরকারি কলেজ", "Kanaighat Government College", "সিলেট", "Sylhet"],
+["C", "জকিগঞ্জ সরকারি কলেজ", "Jokigonj Government College", "সিলেট", "Sylhet"],
+["C", "জৈন্তাপুর সরকারি ইমরান আহমদ মহিলা কলেজ", "Jointapur Government Imoran Ahomod Mohila College", "সিলেট", "Sylhet"],
+["C", "গোয়াইনঘাট সরকারি কলেজ", "Goyainoghat Government College", "সিলেট", "Sylhet"],
+["C", "কোম্পানীগঞ্জ সরকারি এম সাইফুর রহমান ডিগ্রি কলেজ", "Companiganj Government M. Saifur Rahman Degree College", "সিলেট", "Sylhet"],
+["C", "ফেঞ্চুগঞ্জ সরকারি কলেজ", "Fenchugonj Government College", "সিলেট", "Sylhet"],
+["C", "বালাগঞ্জ সরকারি কলেজ", "Balagonj Government College", "সিলেট", "Sylhet"],
+["C", "বিশ্বনাথ সরকারি কলেজ", "Bishbonath Government College", "সিলেট", "Sylhet"],
+["C", "ওসমানীনগর সরকারি তাজপুর ডিগ্রি কলেজ", "Osomaninogor Government Tajopur Degree College", "সিলেট", "Sylhet"],
+["C", "গোলাপগঞ্জ সরকারি ঢাকা দক্ষিণ কলেজ", "Golapogonj Government Dhaka South College", "সিলেট", "Sylhet"],
+["C", "বড়লেখা সরকারি কলেজ", "Bodolekha Government College", "মৌলভীবাজার", "Moulvibazar"],
+["C", "জুড়ী সরকারি তৈয়বুন্নেছা খানম একাডেমি কলেজ", "Judi Government Toiyobunechha Khanom Academy College", "মৌলভীবাজার", "Moulvibazar"],
+["C", "কুলাউড়া সরকারি কলেজ", "Kulauda Government College", "মৌলভীবাজার", "Moulvibazar"],
+["C", "রাজনগর সরকারি কলেজ", "Rajonogor Government College", "মৌলভীবাজার", "Moulvibazar"],
+["C", "কমলগঞ্জ সরকারি গণমহাবিদ্যালয়", "Komologonj Government Gonomohabidyaloy", "মৌলভীবাজার", "Moulvibazar"],
+["C", "নবীগঞ্জ সরকারি কলেজ", "Nobigonj Government College", "হবিগঞ্জ", "Habiganj"],
+["C", "বাহুবল সরকারি আলিফ সোবহান চৌধুরী কলেজ", "Bahubol Government Alif Sobohan Chowdhury College", "হবিগঞ্জ", "Habiganj"],
+["C", "মাধবপুর সরকারি শাহজালাল কলেজ", "Madhobopur Government Shahojalal College", "হবিগঞ্জ", "Habiganj"],
+["C", "চুনারুঘাট সরকারি কলেজ", "Chunarughat Government College", "হবিগঞ্জ", "Habiganj"],
+["C", "বানিয়াচং জনাব আলী সরকারি কলেজ", "Baniyachng Jonab Ali Government College", "হবিগঞ্জ", "Habiganj"],
+["C", "আজমিরীগঞ্জ সরকারি কলেজ", "Ajomirigonj Government College", "হবিগঞ্জ", "Habiganj"],
+["C", "লাখাই সরকারি মুক্তিযোদ্ধা কলেজ", "Lakhai Government Muktijoddha College", "হবিগঞ্জ", "Habiganj"],
+["C", "দিরাই সরকারি কলেজ", "Dirai Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "শাল্লা সরকারি কলেজ", "Shala Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "জামালগঞ্জ সরকারি কলেজ", "Jamalogonj Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "ধর্মপাশা সরকারি কলেজ", "Dhormopasha Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "তাহিরপুর সরকারি বাদাঘাট কলেজ", "Tahiropur Government Badaghat College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "বিশ্বম্ভরপুর সরকারি দিগেন্দ্র বর্মন কলেজ", "Bishbombhoropur Government Digendr Bormon College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "ছাতক সরকারি কলেজ", "Chhatok Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "দোয়ারাবাজার সরকারি কলেজ", "Doyarabajar Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "জগন্নাথপুর সরকারি কলেজ", "Jogonathopur Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "দক্ষিণ সুনামগঞ্জ সরকারি কলেজ", "South Sunamogonj Government College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "গোদাগাড়ী সরকারি কলেজ", "Godagadi Government College", "রাজশাহী", "Rajshahi"],
+["C", "তানোর সরকারি আব্দুল করিম সরকার কলেজ", "Tanor Government Abdul Karim Sorokar College", "রাজশাহী", "Rajshahi"],
+["C", "মোহনপুর সরকারি কলেজ", "Mohonopur Government College", "রাজশাহী", "Rajshahi"],
+["C", "বাগমারা ভবানীগঞ্জ সরকারি কলেজ", "Bagomara Bhobanigonj Government College", "রাজশাহী", "Rajshahi"],
+["C", "দুর্গাপুর দাওকান্দি সরকারি কলেজ", "Durgapur Daokandi Government College", "রাজশাহী", "Rajshahi"],
+["C", "পুঠিয়া সরকারি লস্করপুর কলেজ", "Puthiya Government Loskoropur College", "রাজশাহী", "Rajshahi"],
+["C", "চারঘাট সরদহ সরকারি কলেজ", "Charoghat Sorodoh Government College", "রাজশাহী", "Rajshahi"],
+["C", "বাঘা শাহদৌলা সরকারি কলেজ", "Bagha Shahodoula Government College", "রাজশাহী", "Rajshahi"],
+["C", "পবা নওহাটা সরকারি ডিগ্রি কলেজ", "Poba Noohata Government Degree College", "রাজশাহী", "Rajshahi"],
+["C", "নাচোল সরকারি কলেজ", "Nachol Government College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["C", "গোমস্তাপুর রহনপুর ইউসুফ আলী সরকারি কলেজ", "Gomostapur Rohonopur Iusuf Ali Government College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["C", "ভোলাহাট সরকারি মহিলা কলেজ", "Bholahat Government Mohila College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["C", "শিবগঞ্জ আদিনা ফজলুল হক সরকারি কলেজ", "Shibogonj Adina Fojolul Haque Government College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["C", "বদলগাছী সরকারি বঙ্গবন্ধু মেমোরিয়াল কলেজ", "Bodologachhi Government Bangabandhu Memorial College", "নওগাঁ", "Naogaon"],
+["C", "মহাদেবপুর জাহাঙ্গীরপুর সরকারি কলেজ", "Mahadebpur Jahangiropur Government College", "নওগাঁ", "Naogaon"],
+["C", "পত্নীতলা নজিপুর সরকারি কলেজ", "Potnitola Nojipur Government College", "নওগাঁ", "Naogaon"],
+["C", "ধামইরহাট সরকারি এম এম কলেজ", "Dhamoirohat Government M. M. College", "নওগাঁ", "Naogaon"],
+["C", "পোরশা সরকারি কলেজ", "Porosha Government College", "নওগাঁ", "Naogaon"],
+["C", "নিয়ামতপুর সরকারি কলেজ", "Niyamotopur Government College", "নওগাঁ", "Naogaon"],
+["C", "মান্দা সরকারি কলেজ", "Manda Government College", "নওগাঁ", "Naogaon"],
+["C", "আত্রাই মোল্লা আজাদ মেমোরিয়াল সরকারি কলেজ", "Atrai Mola Ajad Memorial Government College", "নওগাঁ", "Naogaon"],
+["C", "রাণীনগর শের-ই-বাংলা সরকারি কলেজ", "Raninagar Sher-I-Bangla Government College", "নওগাঁ", "Naogaon"],
+["C", "পাঁচবিবি মহীপুর হাজী মহসীন সরকারি কলেজ", "Panochobibi Mohipur Haji Mohsin Government College", "জয়পুরহাট", "Joypurhat"],
+["C", "আক্কেলপুর মুজিবর রহমান সরকারি কলেজ", "Akelopur Mujibor Rahman Government College", "জয়পুরহাট", "Joypurhat"],
+["C", "ক্ষেতলাল সরকারি সাঈদ আলতাফুন্নেছা কলেজ", "Kkhetolal Government Said Alotafunechha College", "জয়পুরহাট", "Joypurhat"],
+["C", "কালাই সরকারি মহিলা কলেজ", "Kalai Government Mohila College", "জয়পুরহাট", "Joypurhat"],
+["C", "সিংড়া গোল-ই-আফরোজ সরকারি কলেজ", "Singra Gol-I-Aforoj Government College", "নাটোর", "Natore"],
+["C", "গুরুদাসপুর বিলচলন শহীদ শামসুজ্জোহা সরকারি কলেজ", "Gurudasopur Bilocholon Shaheed Shamosujoha Government College", "নাটোর", "Natore"],
+["C", "বড়াইগ্রাম সরকারি কলেজ", "Bodaigram Government College", "নাটোর", "Natore"],
+["C", "লালপুর গোপালপুর আদর্শ মহিলা সরকারি কলেজ", "Lalopur Gopalopur Adarsha Mohila Government College", "নাটোর", "Natore"],
+["C", "বাগাতিপাড়া সরকারি কলেজ", "Bagatipada Government College", "নাটোর", "Natore"],
+["C", "নলডাঙ্গা শহীদ নজমুল হক সরকারি কলেজ", "Nolodanga Shaheed Nojomul Haque Government College", "নাটোর", "Natore"],
+["C", "সোনাতলা সরকারি নাজির আখতার কলেজ", "Sonatola Government Najir Akhotar College", "বগুড়া", "Bogura"],
+["C", "সারিয়াকান্দি সরকারি কলেজ", "Sariyakandi Government College", "বগুড়া", "Bogura"],
+["C", "গাবতলী সরকারি কলেজ", "Gabotoli Government College", "বগুড়া", "Bogura"],
+["C", "ধুনট সরকারি কলেজ", "Dhunot Government College", "বগুড়া", "Bogura"],
+["C", "শেরপুর সরকারি কলেজ", "Sheropur Government College", "বগুড়া", "Bogura"],
+["C", "নন্দীগ্রাম সরকারি মহিলা কলেজ", "Nondigram Government Mohila College", "বগুড়া", "Bogura"],
+["C", "আদমদীঘি সরকারি কলেজ", "Adomodighi Government College", "বগুড়া", "Bogura"],
+["C", "দুপচাঁচিয়া সরকারি কলেজ", "Dupochanochiya Government College", "বগুড়া", "Bogura"],
+["C", "শিবগঞ্জ সরকারি এম. এইচ. কলেজ", "Shibogonj Government M.. H.. College", "বগুড়া", "Bogura"],
+["C", "শাজাহানপুর সরকারি কামারুদ্দীন ইসলাম কলেজ", "Shajahanopur Government Kamarudin Islam College", "বগুড়া", "Bogura"],
+["C", "কাজীপুর সরকারি মনসুর আলী কলেজ", "Kajipur Government Monosur Ali College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "রায়গঞ্জ সরকারি বেগম নূরুণ নাহার তর্কবাগীশ কলেজ", "Rayogonj Government Begum Nurun Nahar Torkobagish College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "তাড়াশ সরকারি কলেজ", "Tadash Government College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "উল্লাপাড়া সরকারি আকবর আলী কলেজ", "Ulapada Government Akbar Ali College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "বেলকুচি সরকারি কলেজ", "Belokuchi Government College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "চৌহালী সরকারি কলেজ", "Chouhali Government College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "কামারখন্দ সরকারি হাজী কোরপ আলী মেমোরিয়াল কলেজ", "Kamarokhond Government Haji Korop Ali Memorial College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "আটঘরিয়া সরকারি কলেজ", "Atoghoriya Government College", "পাবনা", "Pabna"],
+["C", "চাটমোহর সরকারি কলেজ", "Chatomohor Government College", "পাবনা", "Pabna"],
+["C", "ভাঙ্গুড়া হাজী জামাল উদ্দীন সরকারি কলেজ", "Bhanguda Haji Jamal Uddin Government College", "পাবনা", "Pabna"],
+["C", "ফরিদপুর সরকারি এম. ইউ. কলেজ", "Faridpur Government M.. Iu. College", "পাবনা", "Pabna"],
+["C", "সাঁথিয়া সরকারি কলেজ", "Sanothiya Government College", "পাবনা", "Pabna"],
+["C", "বেড়া সরকারি কলেজ", "Beda Government College", "পাবনা", "Pabna"],
+["C", "সুজানগর ডা. জহুরুল কামাল সরকারি কলেজ", "Sujanogor Dr.. Johurul Kamal Government College", "পাবনা", "Pabna"],
+["C", "কয়রা সরকারি মহিলা কলেজ", "Koyora Government Mohila College", "খুলনা", "Khulna"],
+["C", "পাইকগাছা সরকারি কলেজ", "Paikogachha Government College", "খুলনা", "Khulna"],
+["C", "দাকোপ চালনা এম. এম. সরকারি কলেজ", "Dakop Chalona M.. M.. Government College", "খুলনা", "Khulna"],
+["C", "বটিয়াঘাটা সরকারি কলেজ", "Botiyaghata Government College", "খুলনা", "Khulna"],
+["C", "রূপসা বঙ্গবন্ধু সরকারি কলেজ", "Ruposa Bangabandhu Government College", "খুলনা", "Khulna"],
+["C", "তেরখাদা সরকারি নর্থ খুলনা কলেজ", "Terokhada Government North Khulona College", "খুলনা", "Khulna"],
+["C", "দিঘলিয়া সরকারি এম এ মজিদ কলেজ", "Digholiya Government M. A. Mojid College", "খুলনা", "Khulna"],
+["C", "ফুলতলা সরকারি কলেজ", "Fulotola Government College", "খুলনা", "Khulna"],
+["C", "ডুমুরিয়া শাহপুর মধুগ্রাম সরকারি কলেজ", "Dumuriya Shahopur Modhugram Government College", "খুলনা", "Khulna"],
+["C", "ফকিরহাট সরকারি কলেজ", "Fokirohat Government College", "বাগেরহাট", "Bagerhat"],
+["C", "মোল্লাহাট সরকারি কলেজ", "Molahat Government College", "বাগেরহাট", "Bagerhat"],
+["C", "চিতলমারী সরকারি কলেজ", "Chitolomari Government College", "বাগেরহাট", "Bagerhat"],
+["C", "কচুয়া সরকারি শহীদ শেখ আবু নাসের মহিলা কলেজ", "Kochuya Government Shaheed Shekh Abu Naser Mohila College", "বাগেরহাট", "Bagerhat"],
+["C", "মোড়েলগঞ্জ সিরাজউদ্দীন মেমোরিয়াল সরকারি কলেজ", "Modelogonj Sirajoudin Memorial Government College", "বাগেরহাট", "Bagerhat"],
+["C", "শরণখোলা সরকারি কলেজ", "Shoronokhola Government College", "বাগেরহাট", "Bagerhat"],
+["C", "রামপাল সরকারি কলেজ", "Ramopal Government College", "বাগেরহাট", "Bagerhat"],
+["C", "মোংলা সরকারি কলেজ", "Mongola Government College", "বাগেরহাট", "Bagerhat"],
+["C", "কলারোয়া সরকারি কলেজ", "Kolaroya Government College", "সাতক্ষীরা", "Satkhira"],
+["C", "তালা সরকারি কলেজ", "Tala Government College", "সাতক্ষীরা", "Satkhira"],
+["C", "আশাশুনি সরকারি কলেজ", "Ashashuni Government College", "সাতক্ষীরা", "Satkhira"],
+["C", "কালিগঞ্জ সরকারি কলেজ", "Kaliganj Government College", "সাতক্ষীরা", "Satkhira"],
+["C", "শ্যামনগর সরকারি মহসীন কলেজ", "Shyamonogor Government Mohsin College", "সাতক্ষীরা", "Satkhira"],
+["C", "দেবহাটা সরকারি খান বাহাদুর আহছানউল্লাহ কলেজ", "Debohata Government Khan Bahadur Ahochhanoulah College", "সাতক্ষীরা", "Satkhira"],
+["C", "শার্শা সরকারি বীরশ্রেষ্ঠ নূর মোহাম্মদ কলেজ", "Sharsha Government Biroshreshth Nur Mohammad College", "যশোর", "Jashore"],
+["C", "ঝিকরগাছা সরকারি শহীদ মশিউর রহমান কলেজ", "Jhikorogachha Government Shaheed Moshiur Rahman College", "যশোর", "Jashore"],
+["C", "চৌগাছা সরকারি কলেজ", "Chougachha Government College", "যশোর", "Jashore"],
+["C", "বাঘারপাড়া সরকারি কলেজ", "Bagharopada Government College", "যশোর", "Jashore"],
+["C", "অভয়নগর নওয়াপাড়া সরকারি কলেজ", "Obhoyonogor Nooyapada Government College", "যশোর", "Jashore"],
+["C", "মনিরামপুর সরকারি কলেজ", "Moniramopur Government College", "যশোর", "Jashore"],
+["C", "কেশবপুর সরকারি কলেজ", "Keshobopur Government College", "যশোর", "Jashore"],
+["C", "শালিখা সরকারি বিহারী লাল শিকদার কলেজ", "Shalikha Government Bihari Lal Shikodar College", "মাগুরা", "Magura"],
+["C", "মহম্মদপুর বীর মুক্তিযোদ্ধা আছাদুজ্জামান সরকারি কলেজ", "Mohomodopur Bir Muktijoddha Achhadujaman Government College", "মাগুরা", "Magura"],
+["C", "শ্রীপুর সরকারি কলেজ", "Sreepur Government College", "মাগুরা", "Magura"],
+["C", "লোহাগড়া সরকারি আদর্শ কলেজ", "Lohagoda Government Adarsha College", "নড়াইল", "Narail"],
+["C", "কালিয়া সরকারি শহীদ আবদুস সালাম কলেজ", "Kaliya Government Shaheed Abodus Salam College", "নড়াইল", "Narail"],
+["C", "শৈলকুপা সরকারি কলেজ", "Shoilokupa Government College", "ঝিনাইদহ", "Jhenaidah"],
+["C", "হরিণাকুণ্ডু লালন শাহ সরকারি কলেজ", "Horinakundu Lalon Shah Government College", "ঝিনাইদহ", "Jhenaidah"],
+["C", "কালীগঞ্জ সরকারি মাহতাব উদ্দীন কলেজ", "Kaliganj Government Mahotab Uddin College", "ঝিনাইদহ", "Jhenaidah"],
+["C", "কোটচাঁদপুর সরকারি কে এম এইচ কলেজ", "Kotochanodopur Government K. M. H. College", "ঝিনাইদহ", "Jhenaidah"],
+["C", "মহেশপুর সরকারি কলেজ", "Moheshopur Government College", "ঝিনাইদহ", "Jhenaidah"],
+["C", "আলমডাঙ্গা সরকারি কলেজ", "Alomodanga Government College", "চুয়াডাঙ্গা", "Chuadanga"],
+["C", "দামুড়হুদা সরকারি কলেজ", "Damudohuda Government College", "চুয়াডাঙ্গা", "Chuadanga"],
+["C", "জীবননগর সরকারি আদর্শ মহিলা কলেজ", "Jibononogor Government Adarsha Mohila College", "চুয়াডাঙ্গা", "Chuadanga"],
+["C", "গাংনী সরকারি কলেজ", "Gangoni Government College", "মেহেরপুর", "Meherpur"],
+["C", "মুজিবনগর সরকারি কলেজ", "Mujibonogor Government College", "মেহেরপুর", "Meherpur"],
+["C", "মিরপুর সরকারি কলেজ", "Miropur Government College", "কুষ্টিয়া", "Kushtia"],
+["C", "দৌলতপুর সরকারি কলেজ", "Daulatpur Government College", "কুষ্টিয়া", "Kushtia"],
+["C", "খোকসা সরকারি কলেজ", "Khokosa Government College", "কুষ্টিয়া", "Kushtia"],
+["C", "ভেড়ামারা সরকারি মহিলা কলেজ", "Bhedamara Government Mohila College", "কুষ্টিয়া", "Kushtia"],
+["C", "গৌরনদী সরকারি কলেজ", "Gouronodi Government College", "বরিশাল", "Barishal"],
+["C", "আগৈলঝাড়া সরকারি শহীদ আব্দুর রব সেরনিয়াবাত কলেজ", "Agoilojhada Government Shaheed Abdur Rob Seroniyabat College", "বরিশাল", "Barishal"],
+["C", "উজিরপুর শেরে বাংলা সরকারি কলেজ", "Ujiropur Shere Bangla Government College", "বরিশাল", "Barishal"],
+["C", "বানারীপাড়া সরকারি ফজলুল হক কলেজ", "Banaripada Government Fojolul Haque College", "বরিশাল", "Barishal"],
+["C", "বাবুগঞ্জ আবুল কালাম সরকারি কলেজ", "Babugonj Abul Kalam Government College", "বরিশাল", "Barishal"],
+["C", "মুলাদী সরকারি কলেজ", "Muladi Government College", "বরিশাল", "Barishal"],
+["C", "হিজলা সরকারি কলেজ", "Hijola Government College", "বরিশাল", "Barishal"],
+["C", "মেহেন্দিগঞ্জ সরকারি পাতারহাট আর সি কলেজ", "Mehendigonj Government Patarohat Ar C. College", "বরিশাল", "Barishal"],
+["C", "বাকেরগঞ্জ সরকারি কলেজ", "Bakerogonj Government College", "বরিশাল", "Barishal"],
+["C", "নলছিটি সরকারি কলেজ", "Nolochhiti Government College", "ঝালকাঠি", "Jhalokati"],
+["C", "রাজাপুর সরকারি কলেজ", "Rajapur Government College", "ঝালকাঠি", "Jhalokati"],
+["C", "কাঁঠালিয়া সরকারি তফাজ্জল হোসেন (মানিক মিয়া) কলেজ", "Kanothaliya Government Tofajol Hossain (Manik Mia) College", "ঝালকাঠি", "Jhalokati"],
+["C", "মঠবাড়িয়া সরকারি কলেজ", "Mothobadiya Government College", "পিরোজপুর", "Pirojpur"],
+["C", "ভান্ডারিয়া সরকারি কলেজ", "Bhandariya Government College", "পিরোজপুর", "Pirojpur"],
+["C", "কাউখালী সরকারি কলেজ", "Kaukhali Government College", "পিরোজপুর", "Pirojpur"],
+["C", "নেছারাবাদ সরকারি স্বরূপকাঠী কলেজ", "Nechharabad Government Sborupokathi College", "পিরোজপুর", "Pirojpur"],
+["C", "নাজিরপুর সরকারি বঙ্গমাতা বেগম ফজিলাতুন্নেছা মুজিব মহিলা কলেজ", "Najiropur Government Bongomata Begum Fojilatunechha Mujib Mohila College", "পিরোজপুর", "Pirojpur"],
+["C", "ইন্দুরকানী সরকারি কলেজ", "Indurokani Government College", "পিরোজপুর", "Pirojpur"],
+["C", "বাউফল সরকারি কলেজ", "Baufol Government College", "পটুয়াখালী", "Patuakhali"],
+["C", "দশমিনা সরকারি আবদুর রশিদ তালুকদার কলেজ", "Doshomina Government Abdur Roshid Talukodar College", "পটুয়াখালী", "Patuakhali"],
+["C", "গলাচিপা সরকারি কলেজ", "Golachipa Government College", "পটুয়াখালী", "Patuakhali"],
+["C", "কলাপাড়া সরকারি মোজাহার উদ্দিন বিশ্বাস কলেজ", "Kolapada Government Mojahar Udin Bishbas College", "পটুয়াখালী", "Patuakhali"],
+["C", "মির্জাগঞ্জ সুবিদখালী সরকারি কলেজ", "Mirjagonj Subidokhali Government College", "পটুয়াখালী", "Patuakhali"],
+["C", "দুমকি সরকারি জনতা কলেজ", "Dumoki Government Jonota College", "পটুয়াখালী", "Patuakhali"],
+["C", "রাঙ্গাবালী সরকারি কলেজ", "Rangabali Government College", "পটুয়াখালী", "Patuakhali"],
+["C", "আমতলী সরকারি কলেজ", "Amotoli Government College", "বরগুনা", "Barguna"],
+["C", "তালতলী সরকারি কলেজ", "Talotoli Government College", "বরগুনা", "Barguna"],
+["C", "বেতাগী সরকারি কলেজ", "Betagi Government College", "বরগুনা", "Barguna"],
+["C", "বামনা সরকারি কলেজ", "Bamona Government College", "বরগুনা", "Barguna"],
+["C", "পাথরঘাটা সরকারি কলেজ", "Pathoroghata Government College", "বরগুনা", "Barguna"],
+["C", "দৌলতখান সরকারি আবু আবদুল্লাহ কলেজ", "Doulotokhan Government Abu Abodulah College", "ভোলা", "Bhola"],
+["C", "বোরহানউদ্দিন সরকারি আব্দুল জব্বার কলেজ", "Borohanoudin Government Abdul Jobar College", "ভোলা", "Bhola"],
+["C", "তজুমদ্দিন সরকারি কলেজ", "Tojumodin Government College", "ভোলা", "Bhola"],
+["C", "লালমোহন সরকারি শাহবাজপুর কলেজ", "Lalomohon Government Shahobajopur College", "ভোলা", "Bhola"],
+["C", "মনপুরা সরকারি কলেজ", "Monopura Government College", "ভোলা", "Bhola"],
+["C", "গঙ্গাচড়া সরকারি কলেজ", "Gongachoda Government College", "রংপুর", "Rangpur"],
+["C", "তারাগঞ্জ সরকারি কলেজ", "Taragonj Government College", "রংপুর", "Rangpur"],
+["C", "বদরগঞ্জ সরকারি কলেজ", "Bodorogonj Government College", "রংপুর", "Rangpur"],
+["C", "মিঠাপুকুর সরকারি কলেজ", "Mithapukur Government College", "রংপুর", "Rangpur"],
+["C", "পীরগঞ্জ সরকারি শাহ আব্দুর রউফ কলেজ", "Pirogonj Government Shah Abdur Rauf College", "রংপুর", "Rangpur"],
+["C", "পীরগাছা সরকারি কলেজ", "Pirogachha Government College", "রংপুর", "Rangpur"],
+["C", "কাউনিয়া সরকারি কলেজ", "Kauniya Government College", "রংপুর", "Rangpur"],
+["C", "ডোমার সরকারি কলেজ", "Domar Government College", "নীলফামারী", "Nilphamari"],
+["C", "ডিমলা সরকারি মহিলা কলেজ", "Dimola Government Mohila College", "নীলফামারী", "Nilphamari"],
+["C", "কিশোরগঞ্জ সরকারি কলেজ", "Kishorogonj Government College", "নীলফামারী", "Nilphamari"],
+["C", "সৈয়দপুর সরকারি কলেজ", "Soiyodopur Government College", "নীলফামারী", "Nilphamari"],
+["C", "জলঢাকা সরকারি কলেজ", "Jolodhaka Government College", "নীলফামারী", "Nilphamari"],
+["C", "পাটগ্রাম সরকারি জসমুদ্দিন কাজী আব্দুল গণি কলেজ", "Patogram Government Josomudin Kazi Abdul Goni College", "লালমনিরহাট", "Lalmonirhat"],
+["C", "হাতীবান্ধা সরকারি আলিমুদ্দিন কলেজ", "Hatibandha Government Alimuddin College", "লালমনিরহাট", "Lalmonirhat"],
+["C", "কালীগঞ্জ করিম উদ্দিন পাবলিক সরকারি কলেজ", "Kaliganj Karim Udin Public Government College", "লালমনিরহাট", "Lalmonirhat"],
+["C", "আদিতমারী সরকারি কলেজ", "Aditomari Government College", "লালমনিরহাট", "Lalmonirhat"],
+["C", "ভুরুঙ্গামারী সরকারি কলেজ", "Bhurungamari Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "নাগেশ্বরী সরকারি কলেজ", "Nageshbori Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "ফুলবাড়ী সরকারি কলেজ", "Fulobadi Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "রাজারহাট মীর ইসমাইল হোসেন সরকারি কলেজ", "Rajarohat Mir Isomail Hossain Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "উলিপুর সরকারি কলেজ", "Ulipur Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "চিলমারী সরকারি কলেজ", "Chilomari Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "রৌমারী সরকারি কলেজ", "Roumari Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "রাজিবপুর সরকারি কলেজ", "Rajibopur Government College", "কুড়িগ্রাম", "Kurigram"],
+["C", "সুন্দরগঞ্জ সরকারি ডি. ডব্লিউ. কলেজ", "Sundorogonj Government D.. Dobliu. College", "গাইবান্ধা", "Gaibandha"],
+["C", "সাদুল্যাপুর সরকারি কলেজ", "Sadulyapur Government College", "গাইবান্ধা", "Gaibandha"],
+["C", "পলাশবাড়ী সরকারি কলেজ", "Polashobadi Government College", "গাইবান্ধা", "Gaibandha"],
+["C", "গোবিন্দগঞ্জ সরকারি কলেজ", "Gobindogonj Government College", "গাইবান্ধা", "Gaibandha"],
+["C", "সাঘাটা বোনারপাড়া সরকারি কলেজ", "Saghata Bonaropada Government College", "গাইবান্ধা", "Gaibandha"],
+["C", "ফুলছড়ি সরকারি কলেজ", "Fulochhodi Government College", "গাইবান্ধা", "Gaibandha"],
+["C", "বোচাগঞ্জ সেতাবগঞ্জ সরকারি কলেজ", "Bochagonj Setabogonj Government College", "দিনাজপুর", "Dinajpur"],
+["C", "কাহারোল সরকারি কলেজ", "Kaharol Government College", "দিনাজপুর", "Dinajpur"],
+["C", "খানসামা পাকেরহাট সরকারি কলেজ", "Khanosama Pakerohat Government College", "দিনাজপুর", "Dinajpur"],
+["C", "চিরিরবন্দর সরকারি কলেজ", "Chirirobondor Government College", "দিনাজপুর", "Dinajpur"],
+["C", "পার্বতীপুর সরকারি কলেজ", "Parbotipur Government College", "দিনাজপুর", "Dinajpur"],
+["C", "ফুলবাড়ী সরকারি কলেজ", "Fulobadi Government College", "দিনাজপুর", "Dinajpur"],
+["C", "বিরামপুর সরকারি কলেজ", "Biramopur Government College", "দিনাজপুর", "Dinajpur"],
+["C", "নবাবগঞ্জ সরকারি কলেজ", "Nawabganj Government College", "দিনাজপুর", "Dinajpur"],
+["C", "হাকিমপুর সরকারি কলেজ", "Hakimopur Government College", "দিনাজপুর", "Dinajpur"],
+["C", "ঘোড়াঘাট সরকারি কলেজ", "Ghodaghat Government College", "দিনাজপুর", "Dinajpur"],
+["C", "বিরল সরকারি কলেজ", "Birol Government College", "দিনাজপুর", "Dinajpur"],
+["C", "বালিয়াডাঙ্গী সরকারি শহীদ আকবর আলী বিজ্ঞান ও প্রযুক্তি কলেজ", "Baliyadangi Government Shaheed Akbar Ali Science and Proyukti College", "ঠাকুরগাঁও", "Thakurgaon"],
+["C", "রাণীশংকৈল সরকারি কলেজ", "Ranishngkoil Government College", "ঠাকুরগাঁও", "Thakurgaon"],
+["C", "হরিপুর সরকারি মোসলেম উদ্দীন কলেজ", "Horipur Government Mosolem Uddin College", "ঠাকুরগাঁও", "Thakurgaon"],
+["C", "পীরগঞ্জ সরকারি মহিলা কলেজ", "Pirogonj Government Mohila College", "ঠাকুরগাঁও", "Thakurgaon"],
+["C", "আটোয়ারী মির্জা গোলাম হাফিজ সরকারি কলেজ", "Atoyari Mirja Golam Hafij Government College", "পঞ্চগড়", "Panchagarh"],
+["C", "বোদা সরকারি পাথরাজ কলেজ", "Boda Government Pathoraj College", "পঞ্চগড়", "Panchagarh"],
+["C", "দেবীগঞ্জ সরকারি কলেজ", "Debigonj Government College", "পঞ্চগড়", "Panchagarh"],
+["C", "তেঁতুলিয়া সরকারি কলেজ", "Tenotuliya Government College", "পঞ্চগড়", "Panchagarh"],
+["C", "কসবা সরকারি মহিলা কলেজ", "Kosoba Government Mohila College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "লাকসাম নওয়াব ফয়জুন্নেছা সরকারি কলেজ", "Lakosam Nooyab Foyzunnesa Government College", "কুমিল্লা", "Cumilla"],
+["C", "মুরাদনগর সরকারি মহিলা কলেজ", "Muradonogor Government Mohila College", "কুমিল্লা", "Cumilla"],
+["C", "চান্দিনা সরকারি মহিলা কলেজ", "Chandina Government Mohila College", "কুমিল্লা", "Cumilla"],
+["C", "দাউদকান্দি সরকারি হাসানপুর শহীদ নজরুল কলেজ", "Daudokandi Government Hasanopur Shaheed Nazrul College", "কুমিল্লা", "Cumilla"],
+["C", "ফেনী সরকারি জিয়া মহিলা কলেজ", "Feni Government Jiya Mohila College", "ফেনী", "Feni"],
+["C", "নোয়াখালী সরকারি কলেজ (মহিলা শাখা)", "Noakhali Government College (Mohila Shakha)", "নোয়াখালী", "Noakhali"],
+["C", "লক্ষ্মীপুর সরকারি মহিলা কলেজ", "Lokkhmipur Government Mohila College", "লক্ষ্মীপুর", "Lakshmipur"],
+["C", "চাঁদপুর সরকারি মহিলা কলেজ", "Chanodopur Government Mohila College", "চাঁদপুর", "Chandpur"],
+["C", "ব্রাহ্মণবাড়িয়া সরকারি মহিলা কলেজ", "Brahmanbaria Government Mohila College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["C", "কক্সবাজার সরকারি মহিলা কলেজ", "Koksobajar Government Mohila College", "কক্সবাজার", "Cox's Bazar"],
+["C", "পটিয়া সরকারি মহিলা কলেজ", "Potiya Government Mohila College", "চট্টগ্রাম", "Chattogram"],
+["C", "রাউজান সরকারি মহিলা কলেজ", "Raujan Government Mohila College", "চট্টগ্রাম", "Chattogram"],
+["C", "ফটিকছড়ি সরকারি মহিলা কলেজ", "Fotikochhodi Government Mohila College", "চট্টগ্রাম", "Chattogram"],
+["C", "আনোয়ারা সরকারি মহিলা কলেজ", "Anoyara Government Mohila College", "চট্টগ্রাম", "Chattogram"],
+["C", "গাজীপুর সরকারি মহিলা কলেজ", "Gajipur Government Mohila College", "গাজীপুর", "Gazipur"],
+["C", "টাঙ্গাইল সরকারি মহিলা কলেজ", "Tangail Government Mohila College", "টাঙ্গাইল", "Tangail"],
+["C", "ফরিদপুর সরকারি মহিলা কলেজ", "Faridpur Government Mohila College", "ফরিদপুর", "Faridpur"],
+["C", "মাদারীপুর সরকারি মহিলা কলেজ", "Madaripur Government Mohila College", "মাদারীপুর", "Madaripur"],
+["C", "শরীয়তপুর সরকারি মহিলা কলেজ", "Shariatpur Government Mohila College", "শরীয়তপুর", "Shariatpur"],
+["C", "গোপালগঞ্জ সরকারি মহিলা কলেজ", "Gopalogonj Government Mohila College", "গোপালগঞ্জ", "Gopalganj"],
+["C", "রাজবাড়ী সরকারি মহিলা কলেজ", "Rajbari Government Mohila College", "রাজবাড়ী", "Rajbari"],
+["C", "মানিকগঞ্জ সরকারি মহিলা কলেজ", "Manikogonj Government Mohila College", "মানিকগঞ্জ", "Manikganj"],
+["C", "মুন্সিগঞ্জ সরকারি মহিলা কলেজ", "Munshiganj Government Mohila College", "মুন্সিগঞ্জ", "Munshiganj"],
+["C", "কিশোরগঞ্জ সরকারি কলেজ", "Kishorogonj Government College", "কিশোরগঞ্জ", "Kishoreganj"],
+["C", "নেত্রকোনা সরকারি মহিলা কলেজ", "Netrokona Government Mohila College", "নেত্রকোনা", "Netrokona"],
+["C", "শেরপুর সরকারি মহিলা কলেজ", "Sheropur Government Mohila College", "শেরপুর", "Sherpur"],
+["C", "হবিগঞ্জ সরকারি মহিলা কলেজ", "Hobigonj Government Mohila College", "হবিগঞ্জ", "Habiganj"],
+["C", "সুনামগঞ্জ সরকারি মহিলা কলেজ", "Sunamogonj Government Mohila College", "সুনামগঞ্জ", "Sunamganj"],
+["C", "বগুড়া সরকারি কলেজ", "Bogura Government College", "বগুড়া", "Bogura"],
+["C", "সিরাজগঞ্জ সরকারি মহিলা কলেজ", "Sirajganj Government Mohila College", "সিরাজগঞ্জ", "Sirajganj"],
+["C", "পাবনা সরকারি মহিলা কলেজ", "Pabona Government Mohila College", "পাবনা", "Pabna"],
+["C", "নাটোর সরকারি মহিলা কলেজ", "Nator Government Mohila College", "নাটোর", "Natore"],
+["C", "নওগাঁ সরকারি মহিলা কলেজ", "Noogan Government Mohila College", "নওগাঁ", "Naogaon"],
+["C", "জয়পুরহাট সরকারি মহিলা কলেজ", "Joypurhat Government Mohila College", "জয়পুরহাট", "Joypurhat"],
+["C", "চাঁপাইনবাবগঞ্জ সরকারি মহিলা কলেজ", "Chanopainobabogonj Government Mohila College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["C", "সাতক্ষীরা সরকারি মহিলা কলেজ", "Satokkhira Government Mohila College", "সাতক্ষীরা", "Satkhira"],
+["C", "বাগেরহাট সরকারি মহিলা কলেজ", "Bagerohat Government Mohila College", "বাগেরহাট", "Bagerhat"],
+["C", "ঝিনাইদহ সরকারি মহিলা কলেজ", "Jhinaidoh Government Mohila College", "ঝিনাইদহ", "Jhenaidah"],
+["C", "মাগুরা সরকারি মহিলা কলেজ", "Magura Government Mohila College", "মাগুরা", "Magura"],
+["C", "নড়াইল সরকারি মহিলা কলেজ", "Narail Government Mohila College", "নড়াইল", "Narail"],
+["C", "চুয়াডাঙ্গা সরকারি মহিলা কলেজ", "Chuadanga Government Mohila College", "চুয়াডাঙ্গা", "Chuadanga"],
+["D", "সরকারি বিজ্ঞান কলেজ, তেজগাঁও", "Government Science College, Tejoganoo", "ঢাকা", "Dhaka"],
+["D", "সরকারি শহীদ স্মৃতি কলেজ", "Government Shaheed Smriti College", "ঢাকা", "Dhaka"],
+["D", "সরকারি মোহাম্মদপুর মডেল স্কুল অ্যান্ড কলেজ", "Government Mohamodopur Model School & College", "ঢাকা", "Dhaka"],
+["D", "শেরেবাংলা নগর সরকারি বালক উচ্চ বিদ্যালয় ও কলেজ", "Sher-e-Bangla City Government Boys High School and College", "ঢাকা", "Dhaka"],
+["D", "শেরেবাংলা নগর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Sher-e-Bangla City Government Girls High School and College", "ঢাকা", "Dhaka"],
+["D", "মতিঝিল সরকারি বালক উচ্চ বিদ্যালয় ও কলেজ", "Motijheel Government Boys High School and College", "ঢাকা", "Dhaka"],
+["D", "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Motijheel Government Girls High School and College", "ঢাকা", "Dhaka"],
+["D", "ধানমন্ডি গভ. বয়েজ হাই স্কুল অ্যান্ড কলেজ", "Dhanomondi Gobh. Boys Hai School & College", "ঢাকা", "Dhaka"],
+["D", "আরমানিটোলা সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Aromanitola Government High School and College", "ঢাকা", "Dhaka"],
+["D", "নবাবপুর সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Nobabopur Government High School and College", "ঢাকা", "Dhaka"],
+["D", "সরকারি ল্যাবরেটরি হাই স্কুল অ্যান্ড কলেজ", "Government Laboratory Hai School & College", "ঢাকা", "Dhaka"],
+["D", "সরকারি মুসলিম হাই স্কুল অ্যান্ড কলেজ", "Government Musolim Hai School & College", "চট্টগ্রাম", "Chattogram"],
+["D", "চট্টগ্রাম কলেজিয়েট স্কুল অ্যান্ড কলেজ", "Chattogram Collegiate School & College", "চট্টগ্রাম", "Chattogram"],
+["D", "ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Dr.. Khastogir Government Girls High School and College", "চট্টগ্রাম", "Chattogram"],
+["D", "বাকলিয়া সরকারি কলেজ", "Bakoliya Government College", "চট্টগ্রাম", "Chattogram"],
+["D", "চট্টগ্রাম সরকারি মডেল স্কুল অ্যান্ড কলেজ", "Chattogram Government Model School & College", "চট্টগ্রাম", "Chattogram"],
+["D", "সরকারি উচ্চ মাধ্যমিক কলেজ", "Government High Secondary College", "চট্টগ্রাম", "Chattogram"],
+["D", "ফেনী সরকারি পাইলট উচ্চ বিদ্যালয় ও কলেজ", "Feni Government Pilot High School and College", "ফেনী", "Feni"],
+["D", "ফেনী সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Feni Government Girls High School and College", "ফেনী", "Feni"],
+["D", "কুমিল্লা জিলা স্কুল ও কলেজ", "Kumila Zilla School and College", "কুমিল্লা", "Cumilla"],
+["D", "নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Nobab Foyzunnesa Government Girls High School and College", "কুমিল্লা", "Cumilla"],
+["D", "কুমিল্লা সরকারি মডেল স্কুল অ্যান্ড কলেজ", "Kumila Government Model School & College", "কুমিল্লা", "Cumilla"],
+["D", "নোয়াখালী জিলা স্কুল ও কলেজ", "Noakhali Zilla School and College", "নোয়াখালী", "Noakhali"],
+["D", "নোয়াখালী সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Noakhali Government Girls High School and College", "নোয়াখালী", "Noakhali"],
+["D", "লক্ষ্মীপুর আদর্শ সামাদ সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Lokkhmipur Adarsha Samad Government High School and College", "লক্ষ্মীপুর", "Lakshmipur"],
+["D", "চাঁদপুর হাসান আলী সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Chanodopur Hasan Ali Government High School and College", "চাঁদপুর", "Chandpur"],
+["D", "মাতৃপীঠ সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Matripith Government Girls High School and College", "চাঁদপুর", "Chandpur"],
+["D", "অন্নদা সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Onoda Government High School and College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["D", "সাবেরা সোবহান সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Sabera Sobohan Government Girls High School and College", "ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+["D", "কক্সবাজার সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Koksobajar Government High School and College", "কক্সবাজার", "Cox's Bazar"],
+["D", "কক্সবাজার সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Koksobajar Government Girls High School and College", "কক্সবাজার", "Cox's Bazar"],
+["D", "রাঙ্গামাটি সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Rangamati Government High School and College", "রাঙ্গামাটি", "Rangamati"],
+["D", "খাগড়াছড়ি সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Khagrachhari Government High School and College", "খাগড়াছড়ি", "Khagrachhari"],
+["D", "বান্দরবান সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Bandoroban Government High School and College", "বান্দরবান", "Bandarban"],
+["D", "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয় ও কলেজ", "Silet Government Pilot High School and College", "সিলেট", "Sylhet"],
+["D", "সিলেট সরকারি অগ্রগামী বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Silet Government Ogrogami Girls High School and College", "সিলেট", "Sylhet"],
+["D", "সিলেট সরকারি মডেল স্কুল অ্যান্ড কলেজ", "Silet Government Model School & College", "সিলেট", "Sylhet"],
+["D", "মৌলভীবাজার সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Moulobhibajar Government High School and College", "মৌলভীবাজার", "Moulvibazar"],
+["D", "আলী আমজাদ সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Ali Amojad Government Girls High School and College", "মৌলভীবাজার", "Moulvibazar"],
+["D", "হবিগঞ্জ সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Hobigonj Government High School and College", "হবিগঞ্জ", "Habiganj"],
+["D", "বি. কে. জি. সি. সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "B.. K.. G.. C.. Government Girls High School and College", "হবিগঞ্জ", "Habiganj"],
+["D", "সরকারি জুবিলী উচ্চ বিদ্যালয় ও কলেজ", "Government Jubili High School and College", "সুনামগঞ্জ", "Sunamganj"],
+["D", "সরকারি এস. সি. বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government S.. C.. Girls High School and College", "সুনামগঞ্জ", "Sunamganj"],
+["D", "ময়মনসিংহ জিলা স্কুল ও কলেজ", "Mymensingh Zilla School and College", "ময়মনসিংহ", "Mymensingh"],
+["D", "বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Bidyamoyi Government Girls High School and College", "ময়মনসিংহ", "Mymensingh"],
+["D", "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল অ্যান্ড কলেজ", "Government Laboratory Hai School & College", "ময়মনসিংহ", "Mymensingh"],
+["D", "জামালপুর জিলা স্কুল ও কলেজ", "Jamalopur Zilla School and College", "জামালপুর", "Jamalpur"],
+["D", "জামালপুর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Jamalopur Government Girls High School and College", "জামালপুর", "Jamalpur"],
+["D", "শেরপুর সরকারি ভিক্টোরিয়া একাডেমি ও কলেজ", "Sheropur Government Victoria Academy and College", "শেরপুর", "Sherpur"],
+["D", "শেরপুর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Sheropur Government Girls High School and College", "শেরপুর", "Sherpur"],
+["D", "আঞ্জুমান আদর্শ সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Anjuman Adarsha Government High School and College", "নেত্রকোনা", "Netrokona"],
+["D", "নেত্রকোনা সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Netrokona Government Girls High School and College", "নেত্রকোনা", "Netrokona"],
+["D", "কিশোরগঞ্জ সরকারি বালক উচ্চ বিদ্যালয় ও কলেজ", "Kishorogonj Government Boys High School and College", "কিশোরগঞ্জ", "Kishoreganj"],
+["D", "এস. ভি. সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "S.. V.. Government Girls High School and College", "কিশোরগঞ্জ", "Kishoreganj"],
+["D", "বিন্দুবাসিনী সরকারি বালক উচ্চ বিদ্যালয় ও কলেজ", "Bindubasini Government Boys High School and College", "টাঙ্গাইল", "Tangail"],
+["D", "বিন্দুবাসিনী সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Bindubasini Government Girls High School and College", "টাঙ্গাইল", "Tangail"],
+["D", "ফরিদপুর জিলা স্কুল ও কলেজ", "Faridpur Zilla School and College", "ফরিদপুর", "Faridpur"],
+["D", "ফরিদপুর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Faridpur Government Girls High School and College", "ফরিদপুর", "Faridpur"],
+["D", "রাজবাড়ী সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Rajbari Government High School and College", "রাজবাড়ী", "Rajbari"],
+["D", "রাজবাড়ী সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Rajbari Government Girls High School and College", "রাজবাড়ী", "Rajbari"],
+["D", "এস. এম. মডেল সরকারি উচ্চ বিদ্যালয় ও কলেজ", "S.. M.. Model Government High School and College", "গোপালগঞ্জ", "Gopalganj"],
+["D", "বীণাপাণি সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Binapani Government Girls High School and College", "গোপালগঞ্জ", "Gopalganj"],
+["D", "ইউনাইটেড ইসলামিয়া সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Iunaited Islamia Government High School and College", "মাদারীপুর", "Madaripur"],
+["D", "ডনোভান সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Donobhan Government Girls High School and College", "মাদারীপুর", "Madaripur"],
+["D", "পালং তুলাসার গুরুদাস সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Palng Tulasar Gurudas Government High School and College", "শরীয়তপুর", "Shariatpur"],
+["D", "শরীয়তপুর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Shariatpur Government Girls High School and College", "শরীয়তপুর", "Shariatpur"],
+["D", "মানিকগঞ্জ সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Manikogonj Government High School and College", "মানিকগঞ্জ", "Manikganj"],
+["D", "এস. কে. সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "S.. K.. Government Girls High School and College", "মানিকগঞ্জ", "Manikganj"],
+["D", "কে. কে. গভর্নমেন্ট ইনস্টিটিউশন ও কলেজ", "K.. K.. Government Inostitiushon and College", "মুন্সিগঞ্জ", "Munshiganj"],
+["D", "এ. ভি. জে. এম. সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "A.. V.. J.. M.. Government Girls High School and College", "মুন্সিগঞ্জ", "Munshiganj"],
+["D", "নারায়ণগঞ্জ হাই স্কুল অ্যান্ড কলেজ", "Narayanganj Hai School & College", "নারায়ণগঞ্জ", "Narayanganj"],
+["D", "নারায়ণগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Narayanganj Government Girls High School and College", "নারায়ণগঞ্জ", "Narayanganj"],
+["D", "ব্রাহ্মন্দী কে. কে. এম. সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Brahmondi K.. K.. M.. Government High School and College", "নরসিংদী", "Narsingdi"],
+["D", "নরসিংদী সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Norosingodi Government Girls High School and College", "নরসিংদী", "Narsingdi"],
+["D", "রাণী বিলাসমণি সরকারি বালক উচ্চ বিদ্যালয় ও কলেজ", "Rani Bilasomoni Government Boys High School and College", "গাজীপুর", "Gazipur"],
+["D", "জয়দেবপুর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Joyodebopur Government Girls High School and College", "গাজীপুর", "Gazipur"],
+["D", "রাজশাহী কলেজিয়েট স্কুল ও কলেজ", "Rajshahi Collegiate School and College", "রাজশাহী", "Rajshahi"],
+["D", "সরকারি পি. এন. বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government Pi. N.. Girls High School and College", "রাজশাহী", "Rajshahi"],
+["D", "রাজশাহী সরকারি মডেল স্কুল অ্যান্ড কলেজ", "Rajshahi Government Model School & College", "রাজশাহী", "Rajshahi"],
+["D", "বগুড়া জিলা স্কুল ও কলেজ", "Bogura Zilla School and College", "বগুড়া", "Bogura"],
+["D", "সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government Girls High School and College", "বগুড়া", "Bogura"],
+["D", "পাবনা জিলা স্কুল ও কলেজ", "Pabona Zilla School and College", "পাবনা", "Pabna"],
+["D", "সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government Girls High School and College", "পাবনা", "Pabna"],
+["D", "বি. এল. সরকারি উচ্চ বিদ্যালয় ও কলেজ", "B.. El. Government High School and College", "সিরাজগঞ্জ", "Sirajganj"],
+["D", "সালেহা ইসহাক সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Saleha Isohak Government Girls High School and College", "সিরাজগঞ্জ", "Sirajganj"],
+["D", "নাটোর সরকারি বালক উচ্চ বিদ্যালয় ও কলেজ", "Nator Government Boys High School and College", "নাটোর", "Natore"],
+["D", "নাটোর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Nator Government Girls High School and College", "নাটোর", "Natore"],
+["D", "নওগাঁ কে. ডি. সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Noogan K.. D.. Government High School and College", "নওগাঁ", "Naogaon"],
+["D", "নওগাঁ সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Noogan Government Girls High School and College", "নওগাঁ", "Naogaon"],
+["D", "রামদাস সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Ramodas Government High School and College", "জয়পুরহাট", "Joypurhat"],
+["D", "জয়পুরহাট সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Joypurhat Government Girls High School and College", "জয়পুরহাট", "Joypurhat"],
+["D", "হরিমোহন সরকারি উচ্চ বিদ্যালয় ও কলেজ", "Horimohon Government High School and College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["D", "চাঁপাইনবাবগঞ্জ সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Chanopainobabogonj Government Girls High School and College", "চাঁপাইনবাবগঞ্জ", "Chapainawabganj"],
+["D", "খুলনা জিলা স্কুল ও কলেজ", "Khulona Zilla School and College", "খুলনা", "Khulna"],
+["D", "সরকারি করোনেশন মাধ্যমিক বালিকা বিদ্যালয় ও কলেজ", "Government Koroneshon Secondary Girls School and College", "খুলনা", "Khulna"],
+["D", "খুলনা সরকারি মডেল স্কুল অ্যান্ড কলেজ", "Khulona Government Model School & College", "খুলনা", "Khulna"],
+["D", "যশোর জিলা স্কুল ও কলেজ", "Joshor Zilla School and College", "যশোর", "Jashore"],
+["D", "সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government Girls High School and College", "যশোর", "Jashore"],
+["D", "বরিশাল জিলা স্কুল ও কলেজ", "Barishal Zilla School and College", "বরিশাল", "Barishal"],
+["D", "সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government Girls High School and College", "বরিশাল", "Barishal"],
+["D", "বরিশাল সরকারি মডেল স্কুল অ্যান্ড কলেজ", "Barishal Government Model School & College", "বরিশাল", "Barishal"],
+["D", "রংপুর জিলা স্কুল ও কলেজ", "Rngpur Zilla School and College", "রংপুর", "Rangpur"],
+["D", "সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Government Girls High School and College", "রংপুর", "Rangpur"],
+["D", "দিনাজপুর জিলা স্কুল ও কলেজ", "Dinajopur Zilla School and College", "দিনাজপুর", "Dinajpur"],
+["D", "দিনাজপুর সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Dinajopur Government Girls High School and College", "দিনাজপুর", "Dinajpur"],
+["D", "কুষ্টিয়া জিলা স্কুল ও কলেজ", "Kushtia Zilla School and College", "কুষ্টিয়া", "Kushtia"],
+["D", "কুষ্টিয়া সরকারি বালিকা উচ্চ বিদ্যালয় ও কলেজ", "Kushtia Government Girls High School and College", "কুষ্টিয়া", "Kushtia"]
+];
+const CAT_LBL={A:'এ',B:'বি',C:'সি',D:'ডি'};
+const TECH_DEPTS=['Civil Technology','Electrical Technology','Electronics Technology','Mechanical Technology','Power Technology','Architecture & Interior Design Technology','Textile Technology','Chemical Technology','Food Technology','Refrigeration & Air Conditioning Technology','Automobile Technology','Mining & Mine Survey Technology','Telecommunication Technology','Environmental Technology','Survey Technology','Glass & Ceramic Technology','Printing Technology','Marine Technology','Mechatronics Technology','Data Telecommunication & Networking','Instrumentation & Process Control','Electromedical Technology','Other'];
+const COL_DEPTS=['Bangla','English','History','Islamic History & Culture','Philosophy','Islamic Studies','Political Science','Sociology','Social Work','Economics','Geography & Environment','Psychology','Accounting','Management','Marketing','Finance & Banking','Physics','Chemistry','Mathematics','Statistics','Botany','Zoology','Computer Science','Library & Information Science'];
+const HSC_GROUPS=['বিজ্ঞান','ব্যবসায় শিক্ষা','মানবিক'];
+const APPS=['Facebook','Messenger','WhatsApp','Instagram','TikTok','YouTube','Telegram','X (Twitter)','Snapchat','IMO','Pinterest','Reddit'];
+const mkBook=(code,name,chs)=>({id:uid(),code,name,ch:(chs||[]).map(n=>({id:uid(),n,d:0}))});
+function seedRoutine(){
+  const R=(day,start,end,code,name,x)=>({id:uid(),day,start,end,code,name,x});
+  return [
+    R(0,'12:30','13:15','25911','Mathematics-I','SA'),
+    R(0,'13:15','14:00','25712','English-I','ME'),
+    R(0,'14:00','14:45','25912','Physics-I','MR'),
+    R(0,'14:45','15:30','26711','Basic Electricity','MM'),
+    R(0,'15:30','17:45','28511','Computer Office Application','RM · Software Lab-2'),
+    R(1,'12:30','14:45','25911','Mathematics-I','SA · Room 105'),
+    R(1,'14:45','15:30','26711','Basic Electricity','MM'),
+    R(1,'15:30','17:45','21011','Engineering Drawing','Mr. C2 · Drawing Lab'),
+    R(2,'12:30','13:15','26711','Basic Electricity','MM'),
+    R(2,'13:15','15:30','28511','Computer Office Application','RM · Software Lab-2'),
+    R(2,'15:30','16:15','25912','Physics-I','MR'),
+    R(2,'16:15','17:00','25911','Mathematics-I','SA'),
+    R(2,'17:15','17:45','25711','Bangla-I','MMR'),
+    R(3,'12:30','14:45','26711','Basic Electricity','MM · Automation Lab'),
+    R(3,'14:45','15:30','25912','Physics-I','MR'),
+    R(3,'15:30','17:45','21011','Engineering Drawing','Mr. C2 · Drawing Lab'),
+    R(4,'12:30','13:15','25711','Bangla-I','MMR'),
+    R(4,'14:00','14:45','25712','English-I','ME'),
+    R(4,'14:45','15:30','25911','Mathematics-I','SA'),
+    R(4,'15:30','17:45','25912','Physics-I','MR · Physics Lab')
+  ];
+}
+function seedBooks(){const b={};for(let i=1;i<=8;i++)b[i]=CST_BOOKS[i].map(([c,n])=>mkBook(c,n,CH[c]));return b}
+function newState(p){
+  const books={};
+  if(p.dept==='CST')Object.assign(books,seedBooks());else for(let i=1;i<=8;i++)books[i]=[];
+  const routine=(p.dept==='CST'&&+p.sem===1&&/^d$/i.test((p.sec||'').trim()))?seedRoutine():[];
+  return {v:1,profile:p,
+    exams:{mid:{s:'2026-12-08T11:30',e:''},fin:{s:'2027-01-31T11:30',e:''}},
+    books,routine,block:{apps:[],custom:[]},
+    timer:{mode:'idle',total:1500,left:1500,endAt:0},focus:{},manual:{}};
+}
+let S=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===1&&x.profile){x.manual=x.manual||{};x.focus=x.focus||{};return x}return null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function progress(){let t=0,d=0;(S.books[S.profile.sem]||[]).forEach(b=>b.ch.forEach(c=>{t++;if(c.d)d++}));return {t,d,l:t-d,p:t?Math.round(d*100/t):0}}
+function findBook(id){for(let s=1;s<=8;s++){const b=(S.books[s]||[]).find(x=>x.id===id);if(b)return {b,s}}return null}
+
+/* ============ navigation ============ */
+let tab='home',stack=[],viewSem=null,editMode=false;
+const ICON={
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+ books:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>',
+ timer:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg>',
+ profile:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>'
+};
+const NAMES={home:'হোম',books:'সেমিস্টার ও বই',timer:'টাইমার',profile:'প্রোফাইল'};
+function renderNav(){
+  $('#nav').innerHTML=Object.keys(ICON).map(k=>`<button class="nb ${k===tab?'on':''}" data-t="${k}"><i>${ICON[k]}</i>${k==='books'?'বই':NAMES[k]}</button>`).join('');
+  $('#nav').querySelectorAll('.nb').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+}
+function setTab(t){
+  tab=t;stack=[];editMode=false;renderNav();
+  if(t==='home'){$('#page').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+  else show(VIEWS[t],true);
+}
+function show(fn,reset){
+  if(reset)stack=[];
+  stack.push(fn);
+  $('#home').classList.add('hidden');$('#page').classList.remove('hidden');
+  $('#page').scrollTop=0;fn();
+}
+function back(){editMode=false;stack.pop();if(stack.length){stack[stack.length-1]()}else setTab(tab)}
+function refresh(){if(!$('#page').classList.contains('hidden')&&stack.length)stack[stack.length-1]();else renderHome()}
+function ph(title,canBack,action){return `<div class="ph">${canBack?'<button class="ib" id="bk">←</button>':''}<h2>${title}</h2>${action||''}</div>`}
+function bindBack(){const b=$('#bk');if(b)b.onclick=back}
+
+/* ============ modal ============ */
+function closeModal(){$('#modal').classList.add('hidden');$('#modal').innerHTML='';refresh()}
+function openModal(html){const m=$('#modal');m.innerHTML=`<div class="sheet">${html}</div>`;m.classList.remove('hidden');m.onclick=e=>{if(e.target===m)closeModal()}}
+function form(title,fields,cb,okText){
+  openModal(`<h3>${esc(title)}</h3>${fields.map((f,i)=>`<label class="fl">${esc(f.l)}${f.t==='select'
+    ?`<select id="f${i}">${f.o.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(f.v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`
+    :`<input id="f${i}" type="${f.t||'text'}" value="${esc(f.v||'')}" placeholder="${esc(f.p||'')}">`}</label>`).join('')}
+    <div class="acts"><button class="btn ghost" id="fc">বাতিল</button><button class="btn" id="fo">${okText||'সংরক্ষণ'}</button></div>`);
+  $('#fc').onclick=closeModal;
+  $('#fo').onclick=()=>{const v=fields.map((f,i)=>$('#f'+i).value.trim());if(cb(v)!==false){save();closeModal()}};
+}
+
+/* ============ exam countdown ============ */
+function cd(ms){let s=Math.floor(ms/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return {d,t:[h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}}
+function examView(k){
+  const e=S.exams[k],now=Date.now();
+  const st=e.s?new Date(e.s).getTime():NaN,en=e.e?new Date(e.e).getTime():NaN;
+  if(isNaN(st))return {lab:'তারিখ বসানো হয়নি',big:'—',sm:'চেপে তারিখ দিন'};
+  if(now<st){const c=cd(st-now);return {lab:'শুরু হতে বাকি',big:bn(c.d)+' দিন',sm:bn(c.t)}}
+  if(isNaN(en))return {lab:'পরীক্ষা শুরু হয়েছে',big:'চলছে',sm:'শেষের তারিখ দিন'};
+  if(now<en){const c=cd(en-now);return {lab:'পরীক্ষা চলছে · শেষ হতে',big:bn(c.d)+' দিন',sm:bn(c.t)}}
+  return {lab:'পরীক্ষা',big:'শেষ ✓',sm:''};
+}
+function editExam(k){
+  const e=S.exams[k];
+  form((k==='mid'?'মিড':'ফাইনাল')+' পরীক্ষার সময়',[
+    {l:'শুরুর তারিখ ও সময়',t:'datetime-local',v:e.s},
+    {l:'শেষের তারিখ ও সময়',t:'datetime-local',v:e.e}
+  ],v=>{
+    if(v[0]&&v[1]&&new Date(v[1])<=new Date(v[0])){toast('শেষের সময় শুরুর পরে হতে হবে');return false}
+    e.s=v[0];e.e=v[1];
+  });
+}
+
+/* ============ home ============ */
+function classRows(){
+  const d=new Date(),dow=d.getDay(),mins=d.getHours()*60+d.getMinutes();
+  if(!S.routine.length)return '<div class="none"><b>রুটিন যোগ করা হয়নি</b><br><small>চেপে রুটিন যোগ করুন</small></div>';
+  const list=S.routine.filter(r=>r.day===dow).sort((a,b)=>a.start.localeCompare(b.start));
+  if(!list.length)return `<div class="none"><b>আজ ক্লাস নেই</b><br><small>${dow>=5?'ছুটির দিন':'আজ কোনো ক্লাস নির্ধারিত নেই'}</small></div>`;
+  const rows=list.map(r=>{const a=toMin(r.start),b=toMin(r.end);const cur=mins>=a&&mins<b;return `<div class="cr ${cur?'cur':''} ${mins>=b?'past':''}"><span class="tm">${t12(r.start)}–${t12(r.end)}</span><span class="sj">${esc(r.name)}${cur?'<em class="pill">এখন চলছে</em>':''}</span></div>`}).join('');
+  return rows;
+}
+function renderHome(){
+  natWidget();
+  const pr=progress(),C=2*Math.PI*52,dow=new Date().getDay();
+  $('#home').innerHTML=`
+  <div class="brand"><h1>Unique Study</h1><p>Developed by Tamiz Uddin</p></div>
+  <div class="exams">${['mid','fin'].map(k=>`<div class="card ex" data-k="${k}" style="--ac:${k==='mid'?'var(--teal)':'var(--amber)'}"><b>${k==='mid'?'মিড পরীক্ষা':'ফাইনাল পরীক্ষা'}</b><div class="lab" id="l-${k}"></div><div class="big" id="b-${k}"></div><div class="sm" id="s-${k}"></div></div>`).join('')}</div>
+  <div class="card study" id="studyCard"><div class="sl">📖 আজ পড়েছি<b id="stTot"></b><small id="stSub"></small></div><button class="btn sm" id="stAdd">+ সময় যোগ</button></div>
+  <div class="mid">
+    <div class="card ringcard" id="ringCard">
+      <svg viewBox="0 0 140 140"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2de2c4"/><stop offset="1" stop-color="#8b7bff"/></linearGradient></defs>
+        <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,107,157,.3)" stroke-width="13"/>
+        <circle cx="70" cy="70" r="52" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*pr.p/100} ${C}" transform="rotate(-90 70 70)" ${pr.p?'':'opacity="0"'}/>
+        <text x="70" y="70" text-anchor="middle" class="rp">${bn(pr.p)}%</text><text x="70" y="88" text-anchor="middle" class="rl">পড়া হয়েছে</text></svg>
+      <div class="leg"><span><i style="background:#2de2c4"></i>পড়া ${bn(pr.p)}%</span><span><i style="background:#ff6b9d"></i>বাকি ${bn(pr.t?100-pr.p:0)}%</span></div>
+    </div>
+    <div class="bubbles">
+      <button class="bub b-done" id="bDone"><b>${bn(pr.d)}</b><small>শেষ অধ্যায়</small></button>
+      <button class="bub b-left" id="bLeft"><b>${bn(pr.l)}</b><small>বাকি অধ্যায়</small></button>
+    </div>
+  </div>
+  <div class="card cls" id="clsCard"><div class="hd"><b>আজকের ক্লাস</b><span>${DAYS[dow]} ›</span></div><div id="clsBody">${classRows()}</div></div>`;
+  $('#home').querySelectorAll('.ex').forEach(e=>e.onclick=()=>editExam(e.dataset.k));
+  $('#ringCard').onclick=()=>setTab('books');
+  $('#bDone').onclick=()=>chapterModal('done');
+  $('#bLeft').onclick=()=>chapterModal('pend');
+  $('#studyCard').onclick=editStudy;
+  renderStudy();
+  $('#clsCard').onclick=()=>show(pRoutine);
+  tickExams();
+}
+function studyToday(){const k=lk();return {m:(S.manual||{})[k]||0,f:(S.focus||{})[k]||0}}
+function fmtMin(n){const h=Math.floor(n/60),m=n%60;return h?bn(h)+' ঘণ্টা '+bn(m)+' মিনিট':bn(m)+' মিনিট'}
+function renderStudy(){const t=studyToday(),a=$('#stTot');if(!a)return;a.textContent=fmtMin(t.m+t.f);$('#stSub').textContent='টাইমার '+bn(t.f)+' মি. · নিজে দেওয়া '+bn(t.m)+' মি.'}
+function editStudy(){
+  const t=studyToday();
+  form('আজ নিজে কতক্ষণ পড়েছেন?',[{l:'ঘণ্টা',t:'number',v:String(Math.floor(t.m/60))},{l:'মিনিট',t:'number',v:String(t.m%60)}],v=>{
+    const h=Math.max(0,Math.floor(+v[0]||0)),m=Math.max(0,Math.floor(+v[1]||0));
+    if(h*60+m>1440){toast('২৪ ঘণ্টার বেশি হতে পারে না');return false}
+    S.manual[lk()]=h*60+m;
+  });
+}
+function tickExams(){
+  ['mid','fin'].forEach(k=>{const v=examView(k),a=$('#l-'+k);if(!a)return;a.textContent=v.lab;$('#b-'+k).textContent=v.big;$('#s-'+k).textContent=v.sm});
+}
+
+/* ============ pending / done chapter lists ============ */
+function chapterModal(kind,sem){
+  sem=sem||+S.profile.sem||1;
+  const books=(S.books[sem]||[]).filter(b=>b.ch.length);
+  const all=[];books.forEach(b=>b.ch.forEach(c=>all.push(c)));
+  const cnt=()=>kind==='pend'?all.filter(c=>!c.d).length:all.filter(c=>c.d).length;
+  // বাকি অধ্যায়: সব অধ্যায় থাকে, শেষ হওয়াগুলোতে দাগ। শেষ অধ্যায়: শুধু শেষ হওয়াগুলো (খোলার সময়ের তালিকা)।
+  const snap=kind==='pend'?null:new Set(all.filter(c=>c.d).map(c=>c.id));
+  let html=`<h3>${kind==='pend'?'বাকি অধ্যায়':'শেষ অধ্যায়'} · <span id="mcnt">${bn(cnt())}</span> টি${kind==='pend'?' <small style="color:var(--mut);font-weight:400">(মোট '+bn(all.length)+')</small>':''}</h3>`;
+  html+=`<div class="chips" style="padding-bottom:8px">${ORD.map((o,i)=>`<button class="chip ${i+1===sem?'on':''}" data-ms="${i+1}">${o}</button>`).join('')}</div>`;
+  if(!all.length)html+='<div class="empty">এই সেমিস্টারে কোনো অধ্যায় যোগ করা নেই।<br>“বই” ট্যাব থেকে অধ্যায় যোগ করুন।</div>';
+  else if(kind==='done'&&!snap.size)html+='<div class="empty">এখনো কোনো অধ্যায় শেষ হয়নি</div>';
+  else{
+    if(kind==='pend')html+='<div class="sub">টিক দিলে নামের ওপর দাগ পড়বে, নাম তালিকায় থেকে যাবে এবং অধ্যায়টি “শেষ অধ্যায়”-এও যোগ হবে।</div>';
+    books.forEach(b=>{
+      const rows=b.ch.filter(c=>kind==='pend'||snap.has(c.id));
+      if(!rows.length)return;
+      html+=`<div class="grp">${esc(b.name)}${b.code?' · '+bn(b.code):''}</div>`;
+      rows.forEach(c=>{html+=`<div class="crow ${kind==='pend'?(c.d?'strike':''):(c.d?'':'dim')}"><label><input type="checkbox" data-c="${c.id}" ${c.d?'checked':''}><span class="cn">${esc(c.n)}</span></label></div>`});
+    });
+  }
+  openModal(html+'<div class="acts" style="margin-top:14px"><button class="btn" id="mc">ঠিক আছে</button></div>');
+  $('#mc').onclick=closeModal;
+  $('#modal').querySelectorAll('[data-ms]').forEach(x=>x.onclick=()=>chapterModal(kind,+x.dataset.ms));
+  $('#modal').querySelectorAll('input[data-c]').forEach(inp=>inp.onchange=()=>{
+    const ch=all.find(c=>c.id===inp.dataset.c);if(!ch)return;
+    ch.d=inp.checked?1:0;save();
+    const row=inp.closest('.crow');
+    if(kind==='pend')row.classList.toggle('strike',!!ch.d);else row.classList.toggle('dim',!ch.d);
+    $('#mcnt').textContent=bn(cnt());
+  });
+}
+
+/* ============ books ============ */
+function bookStat(b){const t=b.ch.length,d=b.ch.filter(c=>c.d).length;return {t,d,p:t?Math.round(d*100/t):0}}
+function pBooks(){
+  if(!viewSem)viewSem=+S.profile.sem||1;
+  const list=S.books[viewSem]||[];
+  $('#page').innerHTML=ph(unit()+' ও বই',0,`<button class="btn sm ghost" id="edtB">${editMode?'শেষ':'✎'}</button><button class="btn sm" id="addBook">+ বই</button>`)+
+    `<div class="chips">${ORD.slice(0,S.profile.line==='COL'?4:8).map((o,i)=>`<button class="chip ${i+1===viewSem?'on':''}" data-s="${i+1}">${o}${i+1===+S.profile.sem?'<u></u>':''}</button>`).join('')}</div>
+    <div class="sec" style="margin-top:0">${ORD[viewSem-1]} ${unit()}${viewSem===+S.profile.sem?' · বর্তমান':''}</div>`+
+    (list.length?list.map(b=>{const s=bookStat(b);return `<div class="card book" data-id="${b.id}"><div class="bk-ic">${b.code?bn(b.code):'—'}</div><div class="bk-m"><b>${esc(b.name)}</b><small>${b.code?'কোড: '+bn(b.code):'কোড নেই'}</small><div class="bar"><i style="width:${s.p}%"></i></div></div><span class="cnt">${s.t?bn(s.d)+'/'+bn(s.t):'—'}</span>${editMode?`<button class="ib" data-delb="${b.id}" style="flex-shrink:0;color:#ff9bbb">✕</button>`:''}</div>`}).join('')
+    :'<div class="empty">এই সেমিস্টারে কোনো বই নেই।<br>উপরের “+ বই” চেপে যোগ করুন।</div>');
+  $('#page').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{viewSem=+c.dataset.s;pBooks()});
+  $('#page').querySelectorAll('.book').forEach(c=>c.onclick=()=>show(()=>pBook(c.dataset.id)));
+  $('#edtB').onclick=()=>{editMode=!editMode;pBooks()};
+  $('#page').querySelectorAll('[data-delb]').forEach(x=>x.onclick=e=>{e.stopPropagation();if(confirm('বইটি ও এর সব অধ্যায় মুছে ফেলবেন?')){S.books[viewSem]=S.books[viewSem].filter(b=>b.id!==x.dataset.delb);save();pBooks()}});
+  $('#addBook').onclick=()=>form('নতুন বই',[{l:'বইয়ের নাম',p:'যেমন: Mathematics-I'},{l:'বিষয় কোড (ঐচ্ছিক)',p:'যেমন: 25911'}],v=>{
+    if(!v[0]){toast('বইয়ের নাম লিখুন');return false}
+    S.books[viewSem].push(mkBook(v[1],v[0],[]));
+  });
+}
+function pBook(id){
+  const f=findBook(id);if(!f){back();return}
+  const b=f.b,s=bookStat(b);
+  $('#page').innerHTML=ph(esc(b.name),1,`<button class="btn sm ${editMode?'':'ghost'}" id="edt">${editMode?'শেষ':'✎ সম্পাদনা'}</button>`)+
+   `<div class="card" style="padding:12px 14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut)"><span>${b.code?'কোড: '+bn(b.code):'কোড নেই'}</span><span id="bcnt">${bn(s.d)}/${bn(s.t)} অধ্যায় · ${bn(s.p)}%</span></div><div class="bar"><i id="bbar" style="width:${s.p}%"></i></div></div>
+   ${editMode?'<div class="acts" style="justify-content:flex-start;margin-bottom:8px"><button class="btn ghost sm" id="renB">বইয়ের নাম/কোড বদলান</button><button class="btn red sm" id="delB">বই মুছুন</button></div>':''}
+   <div class="${editMode?'edit':''}" id="chl">${b.ch.length?b.ch.map((c,i)=>`<div class="crow ${c.d?'strike':''}"><label><span class="ix">${bn(i+1)}</span><input type="checkbox" data-c="${c.id}" ${c.d?'checked':''}><span class="cn">${esc(c.n)}</span></label><span class="ac"><button data-ren="${c.id}">✎</button><button data-del="${c.id}">✕</button></span></div>`).join(''):'<div class="empty">কোনো অধ্যায় নেই। নিচে থেকে যোগ করুন।</div>'}</div>
+   <div class="card addbox"><b style="font-size:14px">অধ্যায় যোগ করুন</b><textarea id="newCh" rows="3" placeholder="প্রতি লাইনে একটি করে অধ্যায়ের নাম লিখুন"></textarea><button class="btn sm" id="addCh">যোগ করুন</button></div>`;
+  bindBack();
+  $('#edt').onclick=()=>{editMode=!editMode;pBook(id)};
+  $('#chl').querySelectorAll('input[data-c]').forEach(inp=>inp.onchange=()=>{
+    const c=b.ch.find(x=>x.id===inp.dataset.c);c.d=inp.checked?1:0;save();
+    inp.closest('.crow').classList.toggle('strike',!!c.d);
+    const st=bookStat(b);$('#bcnt').textContent=bn(st.d)+'/'+bn(st.t)+' অধ্যায় · '+bn(st.p)+'%';$('#bbar').style.width=st.p+'%';
+  });
+  $('#chl').querySelectorAll('[data-ren]').forEach(x=>x.onclick=()=>{const c=b.ch.find(y=>y.id===x.dataset.ren);form('অধ্যায়ের নাম বদলান',[{l:'নাম',v:c.n}],v=>{if(!v[0])return false;c.n=v[0]})});
+  $('#chl').querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{if(confirm('অধ্যায়টি মুছে ফেলবেন?')){b.ch=b.ch.filter(y=>y.id!==x.dataset.del);save();pBook(id)}});
+  $('#addCh').onclick=()=>{const lines=$('#newCh').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){toast('অধ্যায়ের নাম লিখুন');return}lines.forEach(n=>b.ch.push({id:uid(),n,d:0}));save();pBook(id);toast(bn(lines.length)+' টি অধ্যায় যোগ হয়েছে')};
+  if(editMode){
+    $('#renB').onclick=()=>form('বইয়ের তথ্য',[{l:'বইয়ের নাম',v:b.name},{l:'বিষয় কোড',v:b.code}],v=>{if(!v[0])return false;b.name=v[0];b.code=v[1]});
+    $('#delB').onclick=()=>{if(confirm('বইটি ও এর সব অধ্যায় মুছে ফেলবেন?')){S.books[f.s]=S.books[f.s].filter(x=>x.id!==id);save();editMode=false;back()}};
+  }
+}
+
+/* ============ routine ============ */
+function pRoutine(){
+  const today=new Date().getDay(),nowD=new Date(),nowM=nowD.getHours()*60+nowD.getMinutes();
+  $('#page').innerHTML=ph('ক্লাস রুটিন',1,`<button class="btn sm ${editMode?'':'ghost'}" id="edt">${editMode?'শেষ':'✎ সম্পাদনা'}</button>`)+
+   `<div class="${editMode?'edit':''}">`+DAYS.map((n,d)=>{
+     const list=S.routine.filter(r=>r.day===d).sort((a,b)=>a.start.localeCompare(b.start));
+     return `<div class="card day ${d===today?'today':''}"><h4>${n}${d===today?'<small>আজ</small>':''}</h4>`+
+      (list.length?list.map(r=>{const cur=d===today&&nowM>=toMin(r.start)&&nowM<toMin(r.end);return `<div class="rr ${cur?'curr':''}"><span class="tm">${t12(r.start)}–${t12(r.end)}</span><span class="nm"><b>${esc(r.name)}${cur?'<em class="pill">এখন চলছে</em>':''}</b><small>${r.code?bn(r.code):''}${r.code&&r.x?' · ':''}${esc(r.x||'')}</small></span><button data-del="${r.id}">✕</button></div>`}).join('')
+      :`<div class="off">${d>=5?'ছুটির দিন':'ক্লাস নেই'}</div>`)+`</div>`}).join('')+`</div>
+   <button class="btn" style="width:100%;margin-top:4px" id="addR">+ ক্লাস যোগ করুন</button>`;
+  bindBack();
+  $('#edt').onclick=()=>{editMode=!editMode;pRoutine()};
+  $('#page').querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{if(confirm('ক্লাসটি মুছবেন?')){S.routine=S.routine.filter(r=>r.id!==x.dataset.del);save();pRoutine()}});
+  $('#addR').onclick=()=>form('নতুন ক্লাস',[
+    {l:'বার',t:'select',v:'0',o:DAYS.map((n,i)=>[i,n])},
+    {l:'বিষয়ের নাম',p:'যেমন: Mathematics-I'},
+    {l:'বিষয় কোড (ঐচ্ছিক)'},
+    {l:'শুরুর সময়',t:'time',v:'12:30'},
+    {l:'শেষের সময়',t:'time',v:'13:15'},
+    {l:'শিক্ষক / রুম (ঐচ্ছিক)'}
+  ],v=>{
+    if(!v[1]||!v[3]||!v[4]){toast('বিষয়, শুরু ও শেষের সময় দিন');return false}
+    if(toMin(v[4])<=toMin(v[3])){toast('শেষের সময় শুরুর পরে হতে হবে');return false}
+    S.routine.push({id:uid(),day:+v[0],start:v[3],end:v[4],code:v[2],name:v[1],x:v[5]});
+  });
+}
+
+/* ============ focus timer ============ */
+let AC=null,wl=null;
+const T=()=>S.timer;
+function tLeft(){const t=T();return t.mode==='run'?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):t.left}
+async function wake(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function unwake(){try{wl&&wl.release();wl=null}catch(e){}}
+function beep(){try{if(!AC)return;[0,.28,.56].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.16;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.18)})}catch(e){}}
+/* ---- Android bridge (no-op in a normal browser) ---- */
+function natFocus(on){try{if(window.AndroidBridge)AndroidBridge.setFocus(!!on,JSON.stringify(S.block.apps),on?(S.timer.endAt||0):0)}catch(e){}}
+function natWidget(){try{if(!window.AndroidBridge||!S)return;
+  const d=new Date(),dow=d.getDay(),m=d.getHours()*60+d.getMinutes();
+  const list=S.routine.filter(r=>r.day===dow).sort((a,b)=>a.start.localeCompare(b.start));
+  const c=list.find(r=>m>=toMin(r.start)&&m<toMin(r.end))||list.find(r=>toMin(r.start)>m);
+  const title=c?((m>=toMin(c.start)?'এখন: ':'এরপর: ')+c.name):(dow>=5?'আজ ছুটির দিন':'আজ ক্লাস নেই');
+  const sub=S.timer.mode==='run'?'ফোকাস চলছে':'আজ পড়েছি: '+bn(Math.round(S.focus[lk()]||0))+' মিনিট';
+  AndroidBridge.updateWidget(title,sub)}catch(e){}}
+function tStart(){
+  const t=T();
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  if(t.mode==='idle')t.left=t.total;
+  t.endAt=Date.now()+t.left*1000;t.mode='run';save();wake();pTimerUI();natFocus(true);natWidget();
+}
+function tPause(){const t=T();t.left=tLeft();t.mode='pause';save();unwake();pTimerUI();natFocus(false);natWidget()}
+function tReset(){const t=T();t.mode='idle';t.left=t.total;save();unwake();pTimerUI();natFocus(false);natWidget()}
+function tFinish(){
+  const t=T(),k=lk();
+  S.focus[k]=(S.focus[k]||0)+Math.round(t.total/60);
+  t.mode='idle';t.left=t.total;save();unwake();natFocus(false);
+  try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}
+  beep();
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Unique Study',{body:'ফোকাস সময় শেষ! এবার একটু বিরতি নিন।'})}catch(e){}
+  toast('🎉 ফোকাস সময় শেষ! এবার একটু বিরতি নিন');
+  pTimerUI();natWidget();
+}
+function mmss(s){return bn(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))}
+function pTimerUI(){
+  const el=$('#tmTime');if(!el)return;
+  const t=T(),left=tLeft(),C=2*Math.PI*104;
+  el.textContent=mmss(left);
+  $('#tmArc').setAttribute('stroke-dasharray',`${C*(t.total?left/t.total:0)} ${C}`);
+  $('#tmState').textContent=t.mode==='run'?'ফোকাস চলছে':t.mode==='pause'?'বিরতিতে':'প্রস্তুত';
+  $('#tmGo').textContent=t.mode==='run'?'⏸ থামান':t.mode==='pause'?'▶ চালু করুন':'▶ শুরু করুন';
+  $('#tmRst').classList.toggle('hidden',t.mode==='idle');
+  $('#tmPre').style.opacity=t.mode==='idle'?1:.35;$('#tmPre').style.pointerEvents=t.mode==='idle'?'auto':'none';
+}
+function pTimer(){
+  const t=T(),C=2*Math.PI*104,blocked=[...S.block.apps,...S.block.custom.filter(a=>S.block.apps.includes(a))];
+  const all=[...APPS,...S.block.custom],k=lk();
+  $('#page').innerHTML=ph('ফোকাস টাইমার',0)+
+  `<div class="chips" id="tmPre" style="justify-content:center">${[15,25,45,60].map(m=>`<button class="chip ${t.total===m*60?'on':''}" data-m="${m}">${bn(m)} মি.</button>`).join('')}<button class="chip ${[15,25,45,60].includes(t.total/60)?'':'on'}" id="cust">কাস্টম</button></div>
+   <div class="tring"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="104" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="12"/><circle id="tmArc" cx="120" cy="120" r="104" fill="none" stroke="url(#tg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C} ${C}" transform="rotate(-90 120 120)"/><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2de2c4"/><stop offset="1" stop-color="#8b7bff"/></linearGradient></defs></svg><div class="tt"><b id="tmTime"></b><small id="tmState"></small></div></div>
+   <div class="tctl"><button class="btn" id="tmGo"></button><button class="btn ghost" id="tmRst">↺ রিসেট</button></div>
+   <div style="text-align:center;font-size:12.5px;color:var(--mut)">আজ মোট ফোকাস: <b style="color:var(--teal)">${bn(S.focus[k]||0)}</b> মিনিট</div>
+   <div class="sec">টাইমার চলাকালীন যে অ্যাপগুলোর নোটিফিকেশন বন্ধ থাকবে</div>
+   <div class="apps" id="apps">${all.map(a=>`<button class="app ${S.block.apps.includes(a)?'on':''}" data-a="${esc(a)}">${S.block.apps.includes(a)?'✓ ':''}${esc(a)}</button>`).join('')}<button class="app" id="addApp">+ অন্য অ্যাপ</button></div>
+   <div class="note">নির্বাচিত অ্যাপ: <b>${bn(S.block.apps.length)} টি</b>। ব্রাউজারের মধ্যে থেকে অন্য অ্যাপের নোটিফিকেশন আসলে বন্ধ করা যায় না, তাই এখানে তালিকাটা শুধু সংরক্ষিত থাকে। আসল Android অ্যাপে টাইমার চালু হলে এই অ্যাপগুলোর নোটিফিকেশন নিজে থেকে বন্ধ হবে, শেষ হলে আবার চালু হবে।</div>`;
+  $('#tmGo').onclick=()=>{T().mode==='run'?tPause():tStart()};
+  $('#tmRst').onclick=tReset;
+  $('#page').querySelectorAll('[data-m]').forEach(c=>c.onclick=()=>{t.total=+c.dataset.m*60;t.left=t.total;save();pTimer()});
+  $('#cust').onclick=()=>form('কাস্টম সময়',[{l:'কত মিনিট? (১–১৮০)',t:'number',v:String(Math.round(t.total/60))}],v=>{const m=Math.round(+v[0]);if(!(m>=1&&m<=180)){toast('১ থেকে ১৮০ এর মধ্যে দিন');return false}t.total=m*60;t.left=t.total});
+  $('#apps').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,i=S.block.apps.indexOf(a);i<0?S.block.apps.push(a):S.block.apps.splice(i,1);save();pTimer()});
+  $('#addApp').onclick=()=>form('অন্য অ্যাপ যোগ করুন',[{l:'অ্যাপের নাম',p:'যেমন: Likee'}],v=>{if(!v[0])return false;if(!all.includes(v[0])){S.block.custom.push(v[0]);S.block.apps.push(v[0])}});
+  pTimerUI();
+}
+
+/* ============ profile form (setup + edit) ============ */
+function suggest(inp,box,list){
+  const upd=()=>{const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML='';return}
+    const a=[],b=[];list.forEach(n=>{const l=n.toLowerCase();if(l===q)return;if(l.startsWith(q))a.push(n);else if(l.split(/[\s.,&\-()]+/).some(w=>w&&w.startsWith(q)))b.push(n)});
+    const all=[...a,...b].slice(0,6);
+    box.innerHTML=all.map(n=>`<button type="button" class="sg">${esc(n)}</button>`).join('');
+    box.querySelectorAll('.sg').forEach((x,i)=>x.onclick=()=>{inp.value=all[i];box.innerHTML=''});};
+  inp.addEventListener('input',upd);
+}
+function colMatch(q){
+  q=q.normalize('NFC').trim().toLowerCase();if(!q)return [];
+  const hit=(t)=>{t=t.toLowerCase();return t.startsWith(q)||t.split(/[\s.,&\-()']+/).some(w=>w&&w.startsWith(q))};
+  const a=[],b=[];
+  COL_INST.forEach(r=>{
+    if(hit(r[2])||hit(r[1])||hit(r[4])||hit(r[3])){(r[2].toLowerCase().startsWith(q)||r[1].startsWith(q)?a:b).push(r)}});
+  return [...a,...b].slice(0,8);
+}
+function colSuggest(inp,box){
+  const upd=()=>{const hits=colMatch(inp.value);
+    if(!inp.value.trim()||!hits.length){box.innerHTML='';return}
+    box.innerHTML=hits.map((r,i)=>`<button type="button" class="sg" data-i="${i}">${esc(r[1])}<small style="display:block;opacity:.7">${esc(r[2])} · ${esc(r[3])} / ${esc(r[4])} · ${CAT_LBL[r[0]]}</small></button>`).join('');
+    box.querySelectorAll('.sg').forEach(x=>x.onclick=()=>{inp.value=hits[+x.dataset.i][1];box.innerHTML=''});};
+  inp.addEventListener('input',upd);
+}
+function pfHTML(p){return `<label class="fl">আপনার নাম<input id="pf-n" value="${esc(p.name||'')}" placeholder="পুরো নাম"></label>
+  <label class="fl">কোন ধারায় পড়েন?<select id="pf-line"><option value="TECH" ${p.line!=='COL'?'selected':''}>টেকনিক্যাল (পলিটেকনিক / ইনস্টিটিউট)</option><option value="COL" ${p.line==='COL'?'selected':''}>কলেজ</option></select></label><div id="pf-dyn"></div>`}
+function pfRaw(p){const g=id=>{const e=$('#'+id);return e?e.value:undefined};
+  const d=g('pf-d');
+  return {name:g('pf-n')??p.name,line:g('pf-line')??(p.line||'TECH'),inst:g('pf-i')??p.inst,lvl:g('pf-l')??p.lvl,dept:d!==undefined?d:(p.dept==='CST'?'CST':p.deptName),sem:g('pf-s')??p.sem,sec:g('pf-c')??p.sec}}
+function pfDyn(p){
+  const r=pfRaw(p),col=r.line==='COL',lvl=r.lvl||'HSC',n=col?(lvl==='HSC'?2:4):8;
+  let sem=+r.sem||1;if(sem>n)sem=1;
+  let h='';
+  h+=`<label class="fl">শিক্ষা প্রতিষ্ঠান<input id="pf-i" autocomplete="off" value="${esc(r.inst||'')}" placeholder="${col?'বাংলা বা English-এ লিখুন (যেমন: Feni বা ফেনী)':'প্রথম অক্ষর লিখলে নাম আসবে'}"></label><div class="sug" id="pf-si"></div>`;
+  if(col){
+    h+=`<label class="fl">স্তর<select id="pf-l">${[['HSC','উচ্চ মাধ্যমিক (HSC)'],['DEG','ডিগ্রি (পাস)'],['HON','অনার্স']].map(o=>`<option value="${o[0]}" ${o[0]===lvl?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+    h+=lvl==='HSC'?`<label class="fl">বিভাগ<select id="pf-d">${HSC_GROUPS.map(g=>`<option ${g===r.dept?'selected':''}>${g}</option>`).join('')}</select></label>`
+      :`<label class="fl">বিষয় / বিভাগ<input id="pf-d" autocomplete="off" value="${esc(r.dept==='CST'||HSC_GROUPS.includes(r.dept)?'':r.dept||'')}" placeholder="প্রথম অক্ষর লিখুন"></label><div class="sug" id="pf-sd"></div>`;
+  }else{
+    h+=`<label class="fl">বিভাগ<select id="pf-d"><option value="CST" ${r.dept==='CST'||!r.dept?'selected':''}>Computer Science & Technology (CST)</option>${TECH_DEPTS.map(d=>`<option ${d===r.dept?'selected':''}>${d}</option>`).join('')}</select></label>`;
+  }
+  h+=`<label class="fl">${col?'বর্ষ':'সেমিস্টার'}<select id="pf-s">${ORD.slice(0,n).map((o,i)=>`<option value="${i+1}" ${i+1===sem?'selected':''}>${o} ${col?'বর্ষ':'সেমিস্টার'}</option>`).join('')}</select></label>
+   <label class="fl">শাখা / সেকশন<input id="pf-c" value="${esc(r.sec||'')}" placeholder="যেমন: D"></label>`;
+  $('#pf-dyn').innerHTML=h;
+  if(col)colSuggest($('#pf-i'),$('#pf-si'));else suggest($('#pf-i'),$('#pf-si'),TECH_INST);
+  if($('#pf-sd'))suggest($('#pf-d'),$('#pf-sd'),COL_DEPTS);
+  if($('#pf-l'))$('#pf-l').onchange=()=>pfDyn(p);
+}
+function pfBind(p){pfDyn(p);$('#pf-line').onchange=()=>pfDyn(p)}
+function pfRead(){
+  const r=pfRaw({}),name=(r.name||'').trim();
+  if(!name){toast('আপনার নাম লিখুন');return null}
+  const tech=r.line!=='COL',cst=tech&&r.dept==='CST';
+  const ie=!tech?((COL_INST.find(x=>x[1]===(r.inst||'').trim())||[])[2]||''):'';
+  return {name,inst:(r.inst||'').trim(),instEn:ie,line:tech?'TECH':'COL',lvl:tech?'':(r.lvl||'HSC'),dept:cst?'CST':'OTHER',deptName:cst?'Computer Science & Technology':(r.dept||'').trim(),sem:+r.sem||1,sec:(r.sec||'').trim()};
+}
+
+/* ============ profile ============ */
+function avatarHTML(p){return p.photo?`<img class="avatar" src="${p.photo}" alt="" style="object-fit:cover;display:block">`:`<div class="avatar">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</div>`}
+function pProfile(){
+  const p=S.profile,col=p.line==='COL';
+  const lv={HSC:'উচ্চ মাধ্যমিক (HSC)',DEG:'ডিগ্রি (পাস)',HON:'অনার্স'};
+  $('#page').innerHTML=ph('প্রোফাইল',0)+
+  `${avatarHTML(p)}
+   <div style="text-align:center;font-size:19px;font-weight:700">${esc(p.name)}</div>
+   <div style="text-align:center;color:var(--mut);font-size:13px;margin-bottom:14px">${esc(p.inst||'')}</div>
+   <div class="card pinfo">
+     ${USER?`<div class="pi"><span>ইউজার আইডি</span><b>${esc(USER)}</b></div>`:''}
+     <div class="pi"><span>ধারা</span><b>${col?'কলেজ · '+(lv[p.lvl]||''):'টেকনিক্যাল'}</b></div>
+     <div class="pi"><span>বিভাগ</span><b>${esc(p.deptName||'—')}</b></div>
+     <div class="pi"><span>${col?'বর্ষ':'সেমিস্টার'}</span><b>${ORD[p.sem-1]||''} ${col?'বর্ষ':'সেমিস্টার'}</b></div>
+     <div class="pi"><span>শাখা</span><b>${esc(p.sec||'—')}</b></div>
+   </div>
+   <div style="margin:10px 0"><button class="btn ghost" style="width:100%" id="edP">✎ প্রোফাইল সম্পাদনা</button></div>
+   <div class="sec">পরীক্ষার সময়সূচি</div>
+   ${['mid','fin'].map(k=>`<div class="card pinfo" style="margin-bottom:10px"><div class="pi"><span style="color:${k==='mid'?'var(--teal)':'var(--amber)'};font-weight:600">${k==='mid'?'মিড পরীক্ষা':'ফাইনাল পরীক্ষা'}</span><button class="btn sm ghost" data-ex="${k}">✎ বদলান</button></div><div class="pi"><span>শুরু</span><b>${fmtDT(S.exams[k].s)}</b></div><div class="pi"><span>শেষ</span><b>${fmtDT(S.exams[k].e)}</b></div></div>`).join('')}
+   <div class="sec">অ্যাকাউন্ট ও ডেটা</div>
+   <button class="btn ghost" style="width:100%;margin-bottom:10px" id="lgo">লগআউট</button>
+   <button class="btn red" style="width:100%" id="rst">এই অ্যাকাউন্টের সব ডেটা মুছুন</button>`;
+  $('#edP').onclick=()=>{
+    let ph=p.photo||null;
+    openModal(`<h3>প্রোফাইল সম্পাদনা</h3>
+      <div class="phedit"><div id="phPrev">${avatarHTML({name:p.name,photo:ph})}</div>
+        <div class="phbtns"><button class="btn sm ghost" id="phB">📷 ছবি বদলান</button><button class="btn sm ghost" id="phR">ছবি সরান</button></div>
+        <input type="file" id="phF" accept="image/*" hidden></div>
+      ${pfHTML(p)}<div class="acts"><button class="btn ghost" id="fc">বাতিল</button><button class="btn" id="fo">সংরক্ষণ</button></div>`);
+    pfBind(p);$('#fc').onclick=closeModal;
+    const pf=$('#phF');
+    $('#phB').onclick=()=>pf.click();
+    pf.onchange=()=>{const f=pf.files&&pf.files[0];if(!f)return;
+      const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+        const m=256,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+        c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        ph=c.toDataURL('image/jpeg',.85);$('#phPrev').innerHTML=avatarHTML({name:p.name,photo:ph});};im.src=rd.result};rd.readAsDataURL(f);};
+    $('#phR').onclick=()=>{ph=null;$('#phPrev').innerHTML=avatarHTML({name:p.name,photo:null})};
+    $('#fo').onclick=()=>{const np=pfRead();if(!np)return;
+      if(ph)np.photo=ph;S.profile=np;
+      if(np.dept==='CST'&&Object.values(S.books).every(a=>!a.length))S.books=seedBooks();
+      viewSem=null;save();closeModal()};
+  };
+  $('#page').querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>editExam(b.dataset.ex));
+  $('#lgo').onclick=()=>{if(confirm('লগআউট করবেন?')){try{localStorage.removeItem('uniqueStudy.session')}catch(e){}location.reload()}};
+  $('#rst').onclick=()=>{if(confirm('এই অ্যাকাউন্টের সব ডেটা মুছে যাবে। নিশ্চিত?')){try{localStorage.removeItem(KEY)}catch(e){}S=null;location.reload()}};
+}
+const VIEWS={books:pBooks,timer:pTimer,profile:pProfile};
+
+/* ============ auth + setup ============ */
+function authShell(inner){
+  $('#main').classList.add('hidden');$('#nav').classList.add('hidden');
+  const s=$('#setup');s.classList.remove('hidden');
+  s.innerHTML=`<div class="brand"><h1>Unique Study</h1><p>Developed by Tamiz Uddin</p></div>${inner}`;
+  return s;
+}
+function showAuth(mode){
+  const has=Object.keys(accounts()).length>0;
+  mode=mode||(has?'login':'signup');
+  const legacy=!!localStorage.getItem(LEG);
+  authShell(`<div class="card" style="padding:16px">
+    <div class="tabs2"><button class="${mode==='login'?'on':''}" data-m="login">লগইন</button><button class="${mode==='signup'?'on':''}" data-m="signup">সাইন আপ</button></div>
+    <label class="fl">ইউজার আইডি<input id="au" autocomplete="username" autocapitalize="none" placeholder="যেমন: tamiz123"></label>
+    <label class="fl">পাসওয়ার্ড<input id="ap" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" placeholder="কমপক্ষে ৬ অক্ষর"></label>
+    ${mode==='signup'?'<label class="fl">পাসওয়ার্ড আবার দিন<input id="ap2" type="password" autocomplete="new-password"></label>':''}
+    <button class="btn" style="width:100%" id="ago">${mode==='login'?'লগইন':'অ্যাকাউন্ট খুলুন'}</button>
+    <div class="note" style="margin-top:12px">${mode==='signup'&&legacy?'আপনার আগের সব তথ্য (বই, অধ্যায়, টিক) এই নতুন অ্যাকাউন্টে থাকবে। ':''}একবার লগইন করলে এই ফোনে আর বারবার লগইন করতে হবে না। এখন অ্যাকাউন্ট শুধু এই ফোনেই সংরক্ষিত থাকে। অনলাইন সার্ভার যুক্ত হলে অ্যাপ নতুন করে ডাউনলোড করেও লগইন করা যাবে।</div>
+  </div>`);
+  $('#setup').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showAuth(b.dataset.m));
+  $('#ago').onclick=async()=>{
+    const id=$('#au').value.trim().toLowerCase(),pw=$('#ap').value,acc=accounts();
+    if(mode==='login'){
+      if(!acc[id]||acc[id].h!==await hashPw(pw)){toast('আইডি বা পাসওয়ার্ড ঠিক নয়');return}
+      enter(id);
+    }else{
+      if(!/^[a-z0-9._]{3,20}$/.test(id)){toast('আইডি ৩–২০ অক্ষরের হবে (ইংরেজি অক্ষর, সংখ্যা, . বা _)');return}
+      if(acc[id]){toast('এই আইডি আগেই নেওয়া হয়েছে');return}
+      if(pw.length<6){toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');return}
+      if(pw!==$('#ap2').value){toast('দুটো পাসওয়ার্ড মেলেনি');return}
+      acc[id]={h:await hashPw(pw),t:Date.now()};saveAccounts(acc);
+      USER=id;KEY=ukey(id);
+      try{localStorage.setItem('uniqueStudy.session',id)}catch(e){}
+      const old=localStorage.getItem(LEG);
+      if(old){try{localStorage.setItem(KEY,old);localStorage.removeItem(LEG)}catch(e){}}
+      S=load();
+      if(S){$('#setup').classList.add('hidden');boot()}else showSetup();
+    }
+  };
+}
+function enter(id){
+  USER=id;KEY=ukey(id);
+  try{localStorage.setItem('uniqueStudy.session',id)}catch(e){}
+  S=load();
+  if(S){$('#setup').classList.add('hidden');boot()}else showSetup();
+}
+function showSetup(){
+  const s=authShell(`<div class="card" style="padding:16px">
+    <h3 style="margin-bottom:12px;font-size:17px">শুরু করা যাক</h3>
+    ${pfHTML({})}
+    <div class="note" style="margin:0 0 14px">Computer Science & Technology বেছে নিলে ১ম–৮ম সেমিস্টারের সব বইয়ের নাম ও কোড আগে থেকে বসানো থাকবে, ১ম সেমিস্টারের অধ্যায়সহ। অন্য বিভাগ বা কলেজ হলে বই ও অধ্যায় নিজে যোগ করতে হবে। সবকিছু পরে বদলানো যাবে।</div>
+    <button class="btn" style="width:100%" id="sgo">শুরু করুন</button></div>`);
+  pfBind({});
+  $('#sgo').onclick=()=>{const p=pfRead();if(!p)return;S=newState(p);save();s.classList.add('hidden');boot()};
+}
+
+/* ============ boot & ticking ============ */
+let lastMin=-1;
+function tick(){
+  if(!S)return;
+  if(!$('#home').classList.contains('hidden')){
+    tickExams();
+    const m=new Date().getMinutes();
+    if(m!==lastMin){lastMin=m;const c=$('#clsBody');if(c)c.innerHTML=classRows()}
+  }
+  if(S.timer.mode==='run'){if(tLeft()<=0)tFinish();else pTimerUI()}
+}
+function boot(){
+  $('#main').classList.remove('hidden');$('#nav').classList.remove('hidden');
+  viewSem=null;setTab('home');
+}
+{
+  const ss=localStorage.getItem('uniqueStudy.session');
+  if(ss&&accounts()[ss])enter(ss);else showAuth();
+}
+setInterval(tick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+</script>
+</body>
+</html>
